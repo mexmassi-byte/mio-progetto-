@@ -49,3 +49,14 @@ perché.
    action: (1) stop; (2) explain exactly what you intend to do; (3) explain the potential risks;
    (4) wait for the owner's explicit approval. Do not assume permission simply because an action
    is necessary to complete a task.
+
+**Precisazioni del proprietario** (approvate da lui, per far scorrere il lavoro restando sicuri):
+- Quando il proprietario chiede di fare o sistemare qualcosa, Claude può modificare i file del
+  progetto che servono. **Cancellare** file del progetto richiede sempre il suo ok.
+- La cartella temporanea di lavoro (scratchpad: screenshot, video di prova) si può usare e svuotare
+  liberamente.
+- Cercare sul web e leggere pagine pubbliche (compreso il sito del proprietario) è permesso.
+  **Caricare** file o dati del proprietario su servizi esterni (Higgsfield, Fiverr ecc.) richiede il
+  suo ok.
+- Inviare un ramo di lavoro su GitHub è permesso. Unire in `main` e pubblicare solo con il suo
+  **"pubblica"**.
