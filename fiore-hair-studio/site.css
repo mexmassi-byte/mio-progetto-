@@ -763,11 +763,9 @@ html.lenis, html.lenis body { height: auto; }
 }
 @media (max-width:640px) { .about-left { grid-template-columns: minmax(0, 1fr); } }
 
-/* About on tablet: the Fiore logo fills the space above the text */
-.about-logo { display: none; }
+/* About on tablet: Gaetano's quote fills the space above the text */
+.about-quote { display: none; }
 @media (min-width:641px) and (max-width:1024px) {
   .about-left > div { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; }
-  .about-logo { display: inline-flex; flex-direction: column; align-items: center; margin-bottom: auto; padding-bottom: 2rem; color: var(--foreground); --flower-eye: var(--background); }
-  .about-logo .wordmark { font-size: 4rem; }
-  .about-logo__sub { margin-top: 1rem; padding: 0 0 .75rem .5em; border-bottom: 1px solid currentColor; font-family: var(--serif); font-size: 1rem; letter-spacing: .5em; }
+  .about-quote { display: block; margin: auto 0; padding-bottom: 2rem; font-family: var(--serif); font-size: 2rem; line-height: 1.25; }
 }
