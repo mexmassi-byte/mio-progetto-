@@ -755,3 +755,10 @@ html.lenis, html.lenis body { height: auto; }
 .story-photo { position: sticky; top: 2rem; aspect-ratio: 4 / 5; border-radius: var(--radius-card); overflow: hidden; }
 .story-photo img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width:1024px) { .story-grid { grid-template-columns: minmax(0, 1fr); } .story-photo { position: static; } }
+
+/* About on tablet: portrait beside the text, filling the right column */
+@media (max-width:1024px) {
+  .about-left { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 2rem; }
+  .about-portrait { order: 2; width: 100%; }
+}
+@media (max-width:640px) { .about-left { grid-template-columns: minmax(0, 1fr); } }
