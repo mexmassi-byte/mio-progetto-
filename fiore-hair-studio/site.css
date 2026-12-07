@@ -749,3 +749,9 @@ html.lenis, html.lenis body { height: auto; }
   .cta-band { padding: 2.5rem 1.5rem; }
   .cta-band h2 { font-size: 2.25rem; }
 }
+
+/* Story page: large photo beside the text instead of empty space */
+.story-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem; align-items: start; }
+.story-photo { position: sticky; top: 2rem; aspect-ratio: 4 / 5; border-radius: var(--radius-card); overflow: hidden; }
+.story-photo img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width:1024px) { .story-grid { grid-template-columns: minmax(0, 1fr); } .story-photo { position: static; } }
