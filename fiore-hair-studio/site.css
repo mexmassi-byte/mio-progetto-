@@ -794,3 +794,10 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Product video: wide 16:9 under its text */
 .product-video { margin-top: 3rem; aspect-ratio: 16 / 9; border-radius: var(--radius-card); overflow: hidden; background: var(--ink); }
+
+/* Privacy page */
+.footer-privacy { text-decoration: underline; text-underline-offset: .2em; }
+.legal h2 { margin: 2.75rem 0 1rem; font-family: var(--serif); font-weight: 400; font-size: 1.75rem; line-height: 1.2; }
+.legal ul { margin-top: 1rem; padding-left: 1.25rem; list-style: disc; }
+.legal li { margin-top: .625rem; font-size: 1.0625rem; line-height: 1.7; }
+.legal a { text-decoration: underline; text-underline-offset: .2em; }

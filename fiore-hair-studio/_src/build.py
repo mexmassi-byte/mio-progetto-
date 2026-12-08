@@ -9,7 +9,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ['colore', 'cura', 'taglio', 'storia']
+PAGES = ['colore', 'cura', 'taglio', 'storia', 'privacy']
 index = (ROOT / 'index.html').read_text(encoding='utf-8')
 
 
