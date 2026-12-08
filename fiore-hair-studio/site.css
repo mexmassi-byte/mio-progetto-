@@ -781,3 +781,13 @@ html.lenis, html.lenis body { height: auto; }
 .story-photo.product-video { aspect-ratio: 9 / 16; width: 100%; max-width: 22rem; justify-self: end; }
 @media (max-width:1024px) { .story-photo.product-video { justify-self: start; } }
 @media (max-width:640px) { .reels { padding-bottom: 5rem; } .reels-track { height: 30rem; } .reel { width: 16.875rem; margin-left: -8.4375rem; } }
+
+/* Salon notes, press, team */
+.work-note { margin-top: .75rem; font-size: .8125rem; line-height: 1.6; color: var(--subtle); }
+.hero-press { display: inline-flex; align-items: center; gap: .5rem; color: var(--foreground); font-weight: 500; text-decoration: underline; text-underline-offset: .2em; }
+.info-cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.press { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; padding: 1rem 3rem; }
+.press__page { --h: 0; display: block; border-radius: var(--radius-card-sm); overflow: hidden; background: var(--main); --surface-shadow: 0 1.5rem 3rem -1.5rem color-mix(in srgb, var(--ink) 45%, transparent); transform: rotate(-2deg) translateY(calc(-.5rem * var(--h))); }
+.press > div:nth-child(2) .press__page { transform: rotate(2deg) translateY(calc(-.5rem * var(--h))); }
+.press__page img { width: 100%; height: auto; }
+@media (max-width:640px) { .info-cards--2, .press { grid-template-columns: minmax(0, 1fr); } .press { gap: 2rem; padding: 0 .5rem; } }
