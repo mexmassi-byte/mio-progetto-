@@ -791,3 +791,6 @@ html.lenis, html.lenis body { height: auto; }
 .press > div:nth-child(2) .press__page { transform: rotate(2deg) translateY(calc(-.5rem * var(--h))); }
 .press__page img { width: 100%; height: auto; }
 @media (max-width:640px) { .info-cards--2, .press { grid-template-columns: minmax(0, 1fr); } .press { gap: 2rem; padding: 0 .5rem; } }
+
+/* Product video: wide 16:9 under its text */
+.product-video { margin-top: 3rem; aspect-ratio: 16 / 9; border-radius: var(--radius-card); overflow: hidden; background: var(--ink); }
