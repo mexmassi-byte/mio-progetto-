@@ -769,3 +769,15 @@ html.lenis, html.lenis body { height: auto; }
   .about-left > div { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; }
   .about-quote { display: block; margin: auto 0; padding-bottom: 2rem; font-family: var(--serif); font-size: 2rem; line-height: 1.25; }
 }
+
+/* Reels carousel and product video */
+.reels { padding: 0 0 8rem; overflow: hidden; }
+.reels-track { position: relative; height: 38rem; touch-action: pan-y; cursor: grab; user-select: none; }
+.reel { position: absolute; top: 0; left: 50%; width: 21.375rem; height: 100%; margin-left: -10.6875rem; border-radius: var(--radius-card); overflow: hidden; background: var(--ink); transition: transform .8s var(--ease-soft), opacity .8s var(--ease-soft); }
+.reel video, .product-video video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.reels-controls { display: flex; justify-content: center; align-items: center; gap: 1.25rem; margin-top: 2rem; }
+.reels-count { font-size: .8125rem; letter-spacing: .14em; font-variant-numeric: tabular-nums; }
+.reels-hint { margin-top: .75rem; text-align: center; font-size: .8125rem; color: var(--muted); }
+.story-photo.product-video { aspect-ratio: 9 / 16; width: 100%; max-width: 22rem; justify-self: end; }
+@media (max-width:1024px) { .story-photo.product-video { justify-self: start; } }
+@media (max-width:640px) { .reels { padding-bottom: 5rem; } .reels-track { height: 30rem; } .reel { width: 16.875rem; margin-left: -8.4375rem; } }

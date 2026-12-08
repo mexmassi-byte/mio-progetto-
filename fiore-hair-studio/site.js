@@ -652,3 +652,56 @@ document.addEventListener('keydown', (e) => {
   if (modalOpen) trapFocus($('.modal-panel', modal), e);
   else if (navOpen) trapFocus(nav, e);
 });
+
+/* ==========================================================================
+   Reels carousel: active video in the centre, neighbours smaller at the sides
+   ========================================================================== */
+$$('[data-reels]').forEach((stage) => {
+  const slides = $$('.reel', stage);
+  const videos = slides.map((s) => $('video', s));
+  const count = $('[data-reel-count]', stage);
+  const hint = $('.reels-hint', stage);
+  const n = slides.length;
+  let active = 0;
+  let inView = false;
+  let sound = false;
+  const pad = (v) => String(v).padStart(2, '0');
+  function layout() {
+    slides.forEach((slide, i) => {
+      let o = i - active;
+      if (o > n / 2) o -= n;
+      if (o < -n / 2) o += n; // wrap around
+      const a = Math.abs(o);
+      slide.style.transform = `translateX(${o * 68}%) scale(${a ? 0.8 - (a - 1) * 0.1 : 1})`;
+      slide.style.opacity = a ? 0.5 : 1;
+      slide.style.zIndex = String(10 - a);
+      slide.setAttribute('aria-hidden', a ? 'true' : 'false');
+    });
+    count.textContent = `${pad(active + 1)} / ${pad(n)}`;
+    videos.forEach((v, i) => {
+      if (i === active && inView && !reduce) { v.muted = !sound; v.play().catch(() => {}); }
+      else v.pause();
+    });
+  }
+  const go = (i) => { active = (i + n) % n; layout(); };
+  $('[data-reel-next]', stage).addEventListener('click', () => go(active + 1));
+  $('[data-reel-prev]', stage).addEventListener('click', () => go(active - 1));
+  const track = $('.reels-track', stage);
+  let x0 = null;
+  track.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+  track.addEventListener('pointerup', (e) => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0;
+    x0 = null;
+    if (Math.abs(dx) > 40) { go(active + (dx < 0 ? 1 : -1)); return; }
+    const i = slides.indexOf(e.target.closest('.reel'));
+    if (i < 0) return;
+    if (i !== active) { go(i); return; }
+    sound = !sound;
+    videos[active].muted = !sound;
+    if (videos[active].paused) videos[active].play().catch(() => {});
+    hint.textContent = sound ? 'Audio attivo: tocca di nuovo per toglierlo' : "Tocca il video per attivare l'audio";
+  });
+  new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; layout(); }, { threshold: 0.35 }).observe(stage);
+  layout();
+});
