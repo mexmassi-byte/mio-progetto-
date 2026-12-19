@@ -47,7 +47,7 @@ const chrome = (current) => {
 </header>`;
 };
 
-const colophon = `<footer class="colophon">
+const colophon = `<footer class="colophon light">
   <div class="container">
     <p class="colophon__close"><a href="mailto:${firm.email}">${firm.email}</a><br><a class="tel" href="${firm.tel}">${firm.phone}</a></p>
     <p class="colophon__text">MEDER &amp; TAL Partnerschaft von Rechtsanwälten, Via Corsica 15, 16128 Genua, Italien. Registriert beim AG Frankfurt am Main, PR 2015. Partner: Dr. Manuel Meder und Dr. Michael Tal, zugelassen in Deutschland, Rechtsanwaltskammer Frankfurt am Main. <a href="impressum.html">Impressum</a>, <a href="datenschutz.html">Datenschutz</a>. Film „Unterwasser“ aus der freien Mediathek von MotionSites. Foto von Genua: Bbruno, <a href="https://commons.wikimedia.org/wiki/File:Genova_Carignano.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, zugeschnitten. © 2026 Meder &amp; Tal.</p>
@@ -94,7 +94,7 @@ const partnerPrint = (p) => `<article class="partner" id="${p.id}">
   </dl>
 </article>`;
 
-const stack = (h2id) => `<section class="section" aria-labelledby="${h2id}">
+const stack = (h2id, tone = "") => `<section class="section ${tone}" aria-labelledby="${h2id}">
   <div class="container stack" data-stack>
     <div class="stack__pane">
       <h2 id="${h2id}">Von der Gründung bis zum Exit</h2>
@@ -129,9 +129,9 @@ ${ledge({ h1: "Recht für Gründer, zum Festpreis", lead: "Von zwei Anwälten, d
 
 ${stack("phasen-h")}
 
-${facts}
+${facts.replace('class="section well grained"', 'class="section light"')}
 
-<section class="section" aria-labelledby="fall-h">
+<section class="section light" aria-labelledby="fall-h">
   <div class="container">
     <h2 id="fall-h" class="visually-hidden">Unser eigenes Startup</h2>
     <p class="statement">2012 haben wir selbst gegründet. Verkauft haben wir an einen US-Wettbewerber.</p>
@@ -139,7 +139,7 @@ ${facts}
   </div>
 </section>
 
-<section class="section" aria-labelledby="partner-h">
+<section class="section light" aria-labelledby="partner-h">
   <div class="container">
     <div class="head"><h2 id="partner-h">Zwei Partner</h2><p>Du sprichst immer direkt mit einem der beiden.</p></div>
     <div class="pair">${people.map(partnerPrint).join("")}</div>
@@ -156,7 +156,7 @@ const strip = [
 page("ueber-uns.html", "Über uns: Meder &amp; Tal, Anwälte mit eigenem Startup", "Studium in Frankfurt und Mailand, Promotion in Berkeley und Oxford, Großkanzlei, dann das eigene Startup bis zum Verkauf: der Weg von Dr. Manuel Meder und Dr. Michael Tal.", `
 ${ledge({ h1: "Zuerst Gründer, dann Kanzlei", lead: "Bis 2012 sahen unsere Lebensläufe aus wie die vieler Anwälte. Dann gründeten wir selbst.", actions: `<a class="btn btn--primary" href="kontakt.html">${cta}</a>`, field: genoa, credit: `<p class="ledge__credit">Genua, Blick von Carignano zum Meer. Foto: Bbruno, CC BY-SA 4.0.</p>` })}
 
-<section class="section" aria-labelledby="weg-h">
+<section class="section light" aria-labelledby="weg-h">
   <div class="container">
     <div class="head"><h2 id="weg-h">Vier Stationen</h2><p>Welche Station wer von uns beiden wo absolviert hat, steht in den Profilen auf LinkedIn.</p></div>
     <ol class="strip">
@@ -195,9 +195,9 @@ ${ledge({ h1: "Drei Gebiete, sechs Phasen", lead: "Was nicht dazugehört, übern
   </div>
 </section>
 
-${stack("phasen-h")}
+${stack("phasen-h", "light")}
 
-<section class="section well grained" aria-labelledby="kosten-h">
+<section class="section well" aria-labelledby="kosten-h">
   <div class="container">
     <div class="head"><h2 id="kosten-h">Kosten</h2><p>Überraschungen bei den Kosten gibt es bei uns nicht.</p></div>
     <dl class="sheet">
@@ -212,7 +212,7 @@ ${stack("phasen-h")}
 page("team.html", "Team: Dr. Manuel Meder und Dr. Michael Tal, Rechtsanwälte", "Die beiden Partner von Meder & Tal: Rechtsanwälte, Gründer und Geschäftsführer. Direkte Telefonnummern, E-Mail-Adressen und LinkedIn-Profile.", `
 ${ledge({ h1: "Zwei Partner, ein Weg", lead: "Rechtsanwälte, Gründer und Geschäftsführer. Du erreichst beide direkt.", actions: `<a class="btn btn--primary" href="kontakt.html">${cta}</a>`, field: aquarium.replace(" data-film", "") })}
 
-<section class="section" aria-labelledby="partner-h">
+<section class="section light" aria-labelledby="partner-h">
   <div class="container">
     <h2 id="partner-h" class="visually-hidden">Die Partner</h2>
     <div class="pair">${people.map(partnerPrint).join("")}</div>
@@ -236,7 +236,7 @@ page("kontakt.html", "Kontakt: Erstgespräch mit Meder &amp; Tal vereinbaren", "
   </div>
 </section>
 
-<section class="section well grained" aria-labelledby="direkt-h">
+<section class="section light" aria-labelledby="direkt-h">
   <div class="container">
     <div class="head"><h2 id="direkt-h">Direkt erreichen</h2><p>Jede Anfrage lesen beide Partner.</p></div>
     <dl class="sheet">

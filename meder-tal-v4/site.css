@@ -14,6 +14,7 @@
   --bar-h: 64px;
   --hero-head: clamp(2.5rem, 8.2vw, 9.5rem);
   --scrim: oklch(0% 0 0 / 0.7);
+  --black: oklch(0% 0 0); --white: oklch(100% 0 0); --grey-92: oklch(92% 0 0); --black-22: oklch(0% 0 0 / 0.22);
   --portrait-ground: oklch(72% 0 0);
   /* client's request: black and white only for grounds and type; the photographs keep their colours */
   --color-paper: oklch(0% 0 0); --color-paper-2: oklch(0% 0 0); --color-paper-3: oklch(16% 0 0);
@@ -119,7 +120,7 @@ a.tel, .tel { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .phases { position: relative; list-style: none; margin: 0; padding: 0 0 0 var(--space-xl); counter-reset: phase; }
 .phases__beam { position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--color-rule); }
 .phases__beam span { position: absolute; inset: 0; background: var(--color-accent); transform-origin: top; transform: scaleY(var(--beam, 1)); }
-.phase { position: relative; min-height: 58vh; padding: var(--space-xl) 0; border-top: var(--rule-hair) solid var(--color-rule); display: flex; flex-direction: column; justify-content: center; transition: opacity var(--dur-long) var(--ease-out); }
+.phase { position: relative; min-height: 36vh; padding: var(--space-xl) 0; border-top: var(--rule-hair) solid var(--color-rule); display: flex; flex-direction: column; justify-content: center; transition: opacity var(--dur-long) var(--ease-out); }
 .phase::before { content: ""; position: absolute; left: calc(-1 * var(--space-xl) - 4px); top: var(--space-xl); width: 9px; height: 9px; background: var(--color-paper); border: var(--rule-hair) solid var(--color-muted); transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
 .phase.is-lit::before { background: var(--color-accent); border-color: var(--color-accent); }
 html.js .phase:not(.is-lit) { opacity: 0.38; }
@@ -194,3 +195,14 @@ html.js .phase:not(.is-lit) { opacity: 0.38; }
 .prose { display: grid; gap: var(--space-md); max-width: 68ch; }
 .prose h2 { font-size: var(--text-2xl); margin-top: var(--space-xl); max-width: none; }
 .prose ul { margin: 0; padding-left: 1.2em; }
+
+/* client's request: black and white in about equal measure: light sections invert the tokens */
+.light {
+  --color-paper: var(--white); --color-paper-2: var(--white); --color-paper-3: var(--grey-92);
+  --color-ink: var(--black); --color-ink-2: var(--black); --color-muted: var(--black);
+  --color-rule: var(--black-22);
+  --color-accent: var(--black); --color-accent-deep: var(--black); --color-accent-ink: var(--white); --color-focus: var(--black);
+  background: var(--color-paper); color: var(--color-ink-2);
+}
+.light + .light { border-top: var(--rule-hair) solid var(--color-rule); }
+.colophon.light { border-top: 0; }
