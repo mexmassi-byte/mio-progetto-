@@ -6,6 +6,8 @@
 <title>Kontakt: Erstgespräch mit Meder &amp; Tal vereinbaren</title>
 <meta name="description" content="Schreib Meder & Tal, worum es geht: Gründung, Finanzierungsrunde, Beteiligungsprogramm, Vertrag oder Verkauf. Via Corsica 15, Genua. info@medertal.com.">
 <meta name="color-scheme" content="dark">
+<link rel="alternate" hreflang="de" href="kontakt.html">
+<link rel="alternate" hreflang="en" href="en/contact.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -17,16 +19,38 @@
   <div class="bar"><div class="container bar__in">
     <a class="bar__mark" href="index.html">Meder &amp; Tal</a>
     <nav aria-label="Hauptmenü"><ul class="bar__links"><li><a href="index.html">Home</a></li><li><a href="ueber-uns.html">Über uns</a></li><li><a href="kompetenzen.html">Kompetenzen</a></li><li><a href="team.html">Team</a></li><li><a href="kontakt.html" aria-current="page">Kontakt</a></li></ul></nav>
+    <a class="lang" href="en/contact.html" hreflang="en" lang="en" aria-label="English version">EN</a>
     <a class="btn btn--primary" href="kontakt.html">Erstgespräch vereinbaren</a>
     <details class="bar__menu"><summary>Menü</summary><ul><li><a href="index.html">Home</a></li><li><a href="ueber-uns.html">Über uns</a></li><li><a href="kompetenzen.html">Kompetenzen</a></li><li><a href="team.html">Team</a></li><li><a href="kontakt.html" aria-current="page">Kontakt</a></li></ul></details>
   </div></div>
 </header>
 <main id="inhalt">
 
-<section class="section" aria-labelledby="hero-h">
-  <div class="container">
-    <div class="head"><h1 id="hero-h" style="font-size: var(--hero-head); line-height: 0.9">Erstgespräch vereinbaren</h1><p>Schreib uns in zwei Sätzen, worum es geht. Für das Mandat bekommst Du vorab einen Festpreis.</p></div>
-    <p><a class="btn btn--primary" href="mailto:info@medertal.com?subject=Erstgespr%C3%A4ch">E-Mail schreiben</a></p>
+<section class="section contact-top" aria-labelledby="hero-h">
+  <div class="container split split--top">
+    <div><h1 id="hero-h" class="contact__h1">Erstgespräch vereinbaren</h1><p class="contact__lead">Schreib uns in zwei Sätzen, worum es geht. Für das Mandat bekommst Du vorab einen Festpreis.</p></div>
+    <form class="enquiry" data-enquiry action="mailto:info@medertal.com?subject=Erstgespr%C3%A4ch" method="post" enctype="text/plain" novalidate
+      data-to="info@medertal.com" data-subject="Erstgespräch" data-mailto="Dein E-Mail-Programm öffnet sich mit der fertigen Nachricht. Du musst sie nur noch absenden." data-sent="Danke. Deine Anfrage ist angekommen, wir melden uns innerhalb eines Werktags." data-failed="Das hat nicht geklappt. Schreib uns bitte direkt an" data-err-name="Bitte gib Deinen Namen an." data-err-email="Bitte gib eine gültige E-Mail-Adresse an.">
+      <fieldset class="enquiry__topics">
+        <legend>Worum geht es?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="topic" value="Gründung" checked><span>Gründung</span></label>
+          <label class="chip"><input type="radio" name="topic" value="Shareholder-Agreement"><span>Shareholder-Agreement</span></label>
+          <label class="chip"><input type="radio" name="topic" value="Beteiligungsprogramm"><span>Beteiligungsprogramm</span></label>
+          <label class="chip"><input type="radio" name="topic" value="Finanzierungsrunde"><span>Finanzierungsrunde</span></label>
+          <label class="chip"><input type="radio" name="topic" value="Vertrag oder Datenschutz"><span>Vertrag oder Datenschutz</span></label>
+          <label class="chip"><input type="radio" name="topic" value="Exit"><span>Exit</span></label>
+          <label class="chip"><input type="radio" name="topic" value="Etwas anderes"><span>Etwas anderes</span></label>
+        </div>
+      </fieldset>
+      <div class="enquiry__row">
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err"><p class="field__err" id="f-name-err" aria-live="polite"></p></div>
+        <div class="field"><label for="f-email">E-Mail</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err"><p class="field__err" id="f-email-err" aria-live="polite"></p></div>
+      </div>
+      <div class="field"><label for="f-msg">In zwei Sätzen</label><textarea id="f-msg" name="message" rows="3" aria-describedby="f-msg-hint"></textarea><p class="field__hint" id="f-msg-hint">Optional. Bitte noch keine vertraulichen Details.</p></div>
+      <div class="enquiry__send"><button class="btn btn--primary" type="submit">Anfrage senden</button><p class="enquiry__note">Wir nutzen Deine Angaben nur, um Dir zu antworten. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p></div>
+      <p class="enquiry__status" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 

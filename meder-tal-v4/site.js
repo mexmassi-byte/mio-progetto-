@@ -14,7 +14,7 @@
   var toggle = document.querySelector('[data-film-toggle]');
   var film = document.querySelector('[data-film]');
   if (toggle && film) {
-    var show = function () { var paused = film.paused; toggle.setAttribute('aria-pressed', String(paused)); toggle.textContent = paused ? 'Film abspielen' : 'Film anhalten'; };
+    var show = function () { var paused = film.paused; toggle.setAttribute('aria-pressed', String(paused)); toggle.textContent = paused ? toggle.dataset.play : toggle.dataset.pause; };
     toggle.addEventListener('click', function () {
       if (film.paused) { delete film.dataset.paused; film.play(); } else { film.dataset.paused = '1'; film.pause(); }
     });
@@ -71,9 +71,18 @@
 
 // the name at the foot: the cursor carries a soft pool of light; the letters fill where it falls.
 // The pool trails the pointer a little (eased each frame), so it glides instead of snapping.
+// On a touch screen the light crosses the name once when it comes into view.
 (function () {
   var sig = document.querySelector('[data-signature]');
-  if (!sig || !window.matchMedia('(hover: hover)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!sig || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(hover: hover)').matches) {
+    if (!('IntersectionObserver' in window)) { sig.classList.add('is-sweep'); return; }
+    var io = new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { sig.classList.add('is-sweep'); io.disconnect(); }
+    }, { threshold: 0.6 });
+    io.observe(sig);
+    return;
+  }
   var tx = 50, ty = 50, x = 50, y = 50, raf = 0;
   var step = function () {
     x += (tx - x) * 0.14; y += (ty - y) * 0.14;
@@ -88,4 +97,38 @@
   sig.addEventListener('pointerenter', function (e) { aim(e); x = tx; y = ty; sig.classList.add('is-lit'); });
   sig.addEventListener('pointermove', aim);
   sig.addEventListener('pointerleave', function () { sig.classList.remove('is-lit'); });
+})();
+
+// the contact form: checked in place; without a form service it opens the visitor's mail program
+// with the message already written, with one it sends directly and says so
+(function () {
+  var form = document.querySelector('[data-enquiry]');
+  if (!form) return;
+  var d = form.dataset, status = form.querySelector('.enquiry__status');
+  var check = function (input, msg, ok) {
+    var err = document.getElementById(input.id + '-err');
+    input.setAttribute('aria-invalid', String(!ok)); err.textContent = ok ? '' : msg; return ok;
+  };
+  var name = form.elements.name, email = form.elements.email;
+  name.addEventListener('blur', function () { if (name.value) check(name, d.errName, name.value.trim().length > 1); });
+  email.addEventListener('blur', function () { if (email.value) check(email, d.errEmail, email.checkValidity()); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var okN = check(name, d.errName, name.value.trim().length > 1);
+    var okE = check(email, d.errEmail, email.value.trim() !== '' && email.checkValidity());
+    if (!okN || !okE) { (okN ? email : name).focus(); return; }
+    var topic = (form.querySelector('input[name="topic"]:checked') || {}).value || '';
+    var msg = form.elements.message.value.trim();
+    if (/^mailto:/i.test(form.getAttribute('action'))) {
+      var body = topic + '\n\n' + (msg ? msg + '\n\n' : '') + name.value.trim() + '\n' + email.value.trim();
+      window.location.href = 'mailto:' + d.to + '?subject=' + encodeURIComponent(d.subject + ': ' + topic) + '&body=' + encodeURIComponent(body);
+      status.textContent = d.mailto;
+      return;
+    }
+    var btn = form.querySelector('[type="submit"]'); btn.setAttribute('aria-disabled', 'true');
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); status.textContent = d.sent; })
+      .catch(function () { status.innerHTML = ''; status.append(d.failed + ' '); var a = document.createElement('a'); a.href = 'mailto:' + d.to; a.textContent = d.to; status.append(a, '.'); })
+      .then(function () { btn.removeAttribute('aria-disabled'); });
+  });
 })();

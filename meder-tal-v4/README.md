@@ -16,3 +16,9 @@ Bauen: `node build.mjs`. Ansehen: `python3 -m http.server` im Ordner, dann `inde
 
 Vor dem Livegang: das Aquarium-Video stammt aus der freien Mediathek von MotionSites (kein
 Material der Kanzlei); die Datenschutzerklärung beschreibt noch Cookies der alten Wix-Seite.
+
+## Zweisprachig und Kontaktformular
+
+- Deutsch liegt im Hauptordner, Englisch in `en/`. Beide Sprachen entstehen aus `build.mjs` (Objekt `L`); der Sprachwechsel oben rechts führt jeweils auf dieselbe Seite in der anderen Sprache.
+- Das Formular auf der Kontaktseite öffnet ohne weitere Einrichtung das E-Mail-Programm des Besuchers mit fertiger Nachricht an info@medertal.com.
+  Damit es direkt sendet: bei einem Formulardienst (z. B. Formspree) ein Formular anlegen, dessen URL in `FORM_ENDPOINT` oben in `build.mjs` eintragen, `node build.mjs` ausführen und den Dienst in der Datenschutzerklärung nennen.
