@@ -201,7 +201,7 @@ function site(t) {
 <header class="chrome" data-chrome>
   <div class="banner"><div class="container"><span>${t.banner}</span><span class="banner__more"><a href="mailto:${firm.email}">${firm.email}</a></span></div></div>
   <div class="bar"><div class="container bar__in">
-    <a class="bar__mark" href="${f.home}">Meder &amp; Tal</a>
+    <a class="bar__mark" href="${f.home}">Meder <em class="amp">&amp;</em> Tal</a>
     <nav aria-label="${t.mainNav}"><ul class="bar__links">${links}</ul></nav>
     ${sw}
     <a class="btn btn--primary" href="${f.contact}">${t.cta}</a>
@@ -214,7 +214,7 @@ function site(t) {
   <div class="container">
     <p class="colophon__close"><a href="mailto:${firm.email}">${firm.email}</a><br><a class="tel" href="${firm.tel}">${firm.phone}</a></p>
     <p class="colophon__text">${t.colophon} ${t.legalLinks(f)} ${t.credits} © 2026 Meder &amp; Tal.</p>
-    <p class="signature" data-signature aria-hidden="true"><span class="signature__line">Meder &amp; Tal</span><span class="signature__fill">Meder &amp; Tal</span></p>
+    <p class="signature" data-signature aria-hidden="true"><span class="signature__line">Meder <em class="amp">&amp;</em> Tal</span><span class="signature__fill">Meder <em class="amp">&amp;</em> Tal</span></p>
   </div>
 </footer>`;
 
