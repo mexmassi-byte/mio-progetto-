@@ -68,3 +68,24 @@
     prints.forEach(function (p) { io.observe(p); });
   }
 })();
+
+// the name at the foot: the cursor carries a soft pool of light; the letters fill where it falls.
+// The pool trails the pointer a little (eased each frame), so it glides instead of snapping.
+(function () {
+  var sig = document.querySelector('[data-signature]');
+  if (!sig || !window.matchMedia('(hover: hover)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var tx = 50, ty = 50, x = 50, y = 50, raf = 0;
+  var step = function () {
+    x += (tx - x) * 0.14; y += (ty - y) * 0.14;
+    sig.style.setProperty('--lamp-x', x.toFixed(2) + '%'); sig.style.setProperty('--lamp-y', y.toFixed(2) + '%');
+    raf = (Math.abs(tx - x) + Math.abs(ty - y) > 0.05) ? requestAnimationFrame(step) : 0;
+  };
+  var aim = function (e) {
+    var r = sig.getBoundingClientRect();
+    tx = (e.clientX - r.left) / r.width * 100; ty = (e.clientY - r.top) / r.height * 100;
+    if (!raf) raf = requestAnimationFrame(step);
+  };
+  sig.addEventListener('pointerenter', function (e) { aim(e); x = tx; y = ty; sig.classList.add('is-lit'); });
+  sig.addEventListener('pointermove', aim);
+  sig.addEventListener('pointerleave', function () { sig.classList.remove('is-lit'); });
+})();

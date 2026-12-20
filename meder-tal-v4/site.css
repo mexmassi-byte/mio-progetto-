@@ -185,7 +185,8 @@ html.js .phase:not(.is-lit) { opacity: 0.38; }
 @media (max-width: 40rem) { .rows li { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); } }
 
 /* ---------------------------------------------------------------- footer: the colophon block */
-.colophon { border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--section-gap-s) var(--space-xl); }
+.colophon .container { container-type: inline-size; }
+.colophon { overflow: clip; border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--section-gap-s) var(--space-xl); }
 .colophon__close { font: 200 clamp(2.6rem, 4vw + 1rem, 5rem)/1 var(--font-display); text-transform: uppercase; color: var(--color-ink); }
 .colophon__close a { text-decoration-color: var(--color-accent); text-underline-offset: 0.12em; }
 .colophon__text { margin-top: var(--space-2xl); max-width: 70ch; color: var(--color-muted); font-size: var(--text-sm); line-height: 1.7; }
@@ -204,5 +205,28 @@ html.js .phase:not(.is-lit) { opacity: 0.38; }
   --color-accent: var(--black); --color-accent-deep: var(--black); --color-accent-ink: var(--white); --color-focus: var(--black);
   background: var(--color-paper); color: var(--color-ink-2);
 }
-.light + .light { border-top: var(--rule-hair) solid var(--color-rule); }
-.colophon.light { border-top: 0; }
+
+
+
+/* ---------------------------------------------------------------- the name, closing every page
+   Drawn as a hairline outline; the cursor carries the aquarium's light across it and the letters
+   fill where the light falls, then fade back as it leaves. Without hover it stands filled. */
+@property --lamp { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.signature {
+  --lamp-x: 50%; --lamp-y: 50%;
+  position: relative; margin-top: var(--space-3xl);
+  font: 200 29.5cqi/0.78 var(--font-display); text-transform: uppercase;
+  white-space: nowrap; letter-spacing: -0.01em; color: var(--color-ink);
+  user-select: none; -webkit-user-select: none;
+  transition: --lamp var(--dur-long) var(--ease-out);
+}
+.signature__line { display: block; color: transparent; -webkit-text-stroke: var(--rule-hair) var(--color-ink); }
+.signature__fill {
+  position: absolute; inset: 0; color: var(--color-ink);
+  -webkit-mask-image: radial-gradient(circle var(--lamp) at var(--lamp-x) var(--lamp-y), var(--black) 0%, var(--black) 35%, transparent 100%);
+  mask-image: radial-gradient(circle var(--lamp) at var(--lamp-x) var(--lamp-y), var(--black) 0%, var(--black) 35%, transparent 100%);
+}
+.signature.is-lit { --lamp: clamp(9rem, 17vw, 20rem); transition-duration: 700ms; }
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .signature__fill { -webkit-mask-image: none; mask-image: none; }
+}

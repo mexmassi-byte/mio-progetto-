@@ -47,14 +47,21 @@ const chrome = (current) => {
 </header>`;
 };
 
-const colophon = `<footer class="colophon light">
+const colophon = (tone) => `<footer class="colophon ${tone}">
   <div class="container">
     <p class="colophon__close"><a href="mailto:${firm.email}">${firm.email}</a><br><a class="tel" href="${firm.tel}">${firm.phone}</a></p>
     <p class="colophon__text">MEDER &amp; TAL Partnerschaft von Rechtsanwälten, Via Corsica 15, 16128 Genua, Italien. Registriert beim AG Frankfurt am Main, PR 2015. Partner: Dr. Manuel Meder und Dr. Michael Tal, zugelassen in Deutschland, Rechtsanwaltskammer Frankfurt am Main. <a href="impressum.html">Impressum</a>, <a href="datenschutz.html">Datenschutz</a>. Film „Unterwasser“ aus der freien Mediathek von MotionSites. Foto von Genua: Bbruno, <a href="https://commons.wikimedia.org/wiki/File:Genova_Carignano.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, zugeschnitten. © 2026 Meder &amp; Tal.</p>
+    <p class="signature" data-signature aria-hidden="true"><span class="signature__line">Meder &amp; Tal</span><span class="signature__fill">Meder &amp; Tal</span></p>
   </div>
 </footer>`;
 
 function page(file, title, description, main) {
+  let i = 0;
+  main = main.replace(/<section class="([^"]*)"/g, (m, cls) => {
+    const base = cls.split(/\s+/).filter((c) => c && c !== "light" && c !== "grained").join(" ");
+    return `<section class="${base}${i++ % 2 ? " light" : ""}"`;
+  });
+  const footTone = i % 2 ? "light" : "";
   writeFileSync(join(root, file), `<!doctype html>
 <html lang="de">
 ${head(title, description)}
@@ -63,7 +70,7 @@ ${chrome(file)}
 <main id="inhalt">
 ${main}
 </main>
-${colophon}
+${colophon(footTone)}
 <script src="site.js" defer></script>
 </body>
 </html>
