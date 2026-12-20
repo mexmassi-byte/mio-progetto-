@@ -3,6 +3,7 @@
 import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const privacy = JSON.parse(readFileSync(join(root, "privacy.json"), "utf8"));
@@ -10,6 +11,31 @@ const privacy = JSON.parse(readFileSync(join(root, "privacy.json"), "utf8"));
 // Where the contact form posts: kontakt.php sends it to the firm by email (needs a host with PHP).
 // Empty: the form opens the visitor's mail program with the message already written instead.
 const FORM_ENDPOINT = "kontakt.php";
+
+// The site's public address: canonical links, language alternates, sitemap and structured data use it.
+const SITE = "https://www.medertal.com/";
+
+// Cookie-free visitor statistics with Plausible Analytics (EU). Off until the firm has a Plausible account for the site:
+// then put the domain here (e.g. "medertal.com") and run node build.mjs. The script tag, the privacy statement
+// (section 4) and the server's security rules (.htaccess) follow automatically.
+const ANALYTICS = { domain: "", src: "https://plausible.io/js/script.js" };
+
+const JS_FLAG = "document.documentElement.classList.add('js')";   // the one inline script; its hash goes into the CSP
+const TODAY = new Date().toISOString().slice(0, 10);
+const short = (x) => createHash("sha256").update(x).digest("hex").slice(0, 10);
+
+/* ---------------------------------------------------------------- one stylesheet
+   fonts.css, tokens.css, base.css and site.css are the sources; the pages load a single bundle.css (no @import chain),
+   versioned by its content so the server can let browsers keep it for a year. */
+const siteCss = readFileSync(join(root, "site.css"), "utf8");
+const stampEnd = siteCss.indexOf("@import");
+const bundle = siteCss.slice(0, stampEnd) + "/* bundle.css: built by build.mjs from fonts.css, tokens.css, base.css and site.css. Edit those, not this file. */\n"
+  + ["fonts.css", "tokens.css", "base.css"].map((n) => readFileSync(join(root, n), "utf8")).join("\n")
+  + siteCss.slice(stampEnd).replace(/^@import[^\n]*\n/gm, "");
+const minify = (css) => css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").replace(/\s*([{};])\s*/g, "$1").trim();
+const stampLen = bundle.indexOf("*/") + 2;
+writeFileSync(join(root, "bundle.css"), bundle.slice(0, stampLen) + "\n" + minify(bundle.slice(stampLen)) + "\n");
+const CSS_V = short(readFileSync(join(root, "bundle.css"), "utf8")), JS_V = short(readFileSync(join(root, "site.js"), "utf8"));
 
 const firm = { email: "info@medertal.com", phone: "+49 151 423 25468", tel: "tel:+4915142325468" };
 const people = [
@@ -22,7 +48,7 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const L = {
   de: {
     lang: "de", dir: "", A: "",
-    files: { home: "index.html", about: "ueber-uns.html", expertise: "kompetenzen.html", team: "team.html", contact: "kontakt.html", imprint: "impressum.html", privacy: "datenschutz.html" },
+    files: { home: "index.html", about: "ueber-uns.html", expertise: "kompetenzen.html", team: "team.html", contact: "kontakt.html", imprint: "impressum.html", privacy: "datenschutz.html", notfound: "404.html" },
     nav: { home: "Home", about: "Über uns", expertise: "Kompetenzen", team: "Team", contact: "Kontakt" },
     switchLabel: "EN", switchName: "English version", switchLang: "en",
     skip: "Zum Inhalt springen", menu: "Menü", mainNav: "Hauptmenü", banner: "Festpreis für jedes Mandat",
@@ -94,6 +120,19 @@ const L = {
       directH: "Direkt erreichen", directP: "Jede Anfrage lesen beide Partner.", firmLabel: "Kanzlei",
       placeH: "Via Corsica 15, Genua", place: "16128 Genua, Italien.", way: "Weg zur Kanzlei anzeigen",
     },
+    privacyForm: [
+      { t: "h3", x: "Kontaktformular" },
+      { t: "p", x: "Wenn Sie uns über das Kontaktformular schreiben, verarbeiten wir die Angaben, die Sie dort machen: das gewählte Thema, Ihren Namen, Ihre E-Mail-Adresse und, falls angegeben, Ihre Nachricht. Wir verwenden sie ausschließlich, um Ihre Anfrage zu beantworten." },
+      { t: "p", x: "Das Formular wird von unserem Webserver als E-Mail an info@medertal.com übermittelt. Auf der Website selbst werden die Angaben nicht gespeichert. Empfänger sind außer uns nur unser Hosting- und E-Mail-Anbieter, die als Auftragsverarbeiter für uns tätig sind." },
+      { t: "p", x: "Rechtsgrundlage ist Art. 6 Abs. 1 S. 1 lit. b DSGVO, soweit Ihre Anfrage auf die Anbahnung eines Mandats gerichtet ist, im Übrigen Art. 6 Abs. 1 S. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in der Beantwortung Ihrer Anfrage. Wir löschen die Angaben, sobald sie für die Bearbeitung nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen." },
+    ],
+    privacyStatsH: "4. Analyse-Tools",
+    privacyStats: [
+      "Wir nutzen Plausible Analytics der Plausible Insights OÜ (Estland), um die Nutzung unserer Website statistisch auszuwerten, etwa welche Seiten wie oft aufgerufen werden. Plausible setzt keine Cookies und speichert keine Informationen auf Ihrem Endgerät.",
+      "Ihre IP-Adresse wird nur verwendet, um zusammen mit Angaben zum Browser einen täglich wechselnden, nicht umkehrbaren Kennwert zu bilden; sie wird nicht gespeichert. Ein Rückschluss auf Ihre Person ist uns dadurch nicht möglich. Die Daten werden auf Servern in der Europäischen Union verarbeitet.",
+      "Rechtsgrundlage ist Art. 6 Abs. 1 S. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in der Verbesserung unseres Angebots. Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung.",
+    ],
+    notFound: { title: "Seite nicht gefunden: Meder &amp; Tal", desc: "Diese Seite gibt es nicht.", h1: "Diese Seite gibt es nicht", lead: `Vielleicht hat sich die Adresse geändert. <span lang="en">This page does not exist.</span>`, home: "Zur Startseite", en: "English site" },
     imprintH: "Impressum", privacyH: "Datenschutz", legalDesc: (h) => `${h} der MEDER & TAL Partnerschaft von Rechtsanwälten, Genua.`,
   },
   en: {
@@ -170,14 +209,40 @@ const L = {
       directH: "Reach us directly", directP: "Both partners read every request.", firmLabel: "Firm",
       placeH: "Via Corsica 15, Genoa", place: "16128 Genoa, Italy.", way: "Show the way to the office",
     },
+    privacyForm: [
+      { t: "h3", x: "Contact form" },
+      { t: "p", x: "If you write to us using the contact form, we process the details you enter there: the topic you choose, your name, your email address and, if given, your message. We use them only to answer your request." },
+      { t: "p", x: "Our web server sends the form to info@medertal.com as an email. The details are not stored on the website itself. Apart from us, the only recipients are our hosting and email providers, who act as processors on our behalf." },
+      { t: "p", x: "The legal basis is Art. 6 para. 1 p. 1 lit. b GDPR where your request concerns a possible mandate, and otherwise Art. 6 para. 1 p. 1 lit. f GDPR; our legitimate interest lies in answering your request. We delete the details as soon as they are no longer needed for handling it, unless statutory retention obligations apply." },
+    ],
+    privacyStatsH: "4. Tracking tools",
+    privacyStats: [
+      "We use Plausible Analytics by Plausible Insights OÜ (Estonia) to evaluate the use of our website statistically, for example which pages are visited how often. Plausible sets no cookies and stores no information on your device.",
+      "Your IP address is only used, together with browser details, to form a daily changing, irreversible identifier; it is not stored. This does not allow us to identify you. The data is processed on servers in the European Union.",
+      "The legal basis is Art. 6 para. 1 p. 1 lit. f GDPR; our legitimate interest lies in improving our website. We have a data processing agreement with the provider.",
+    ],
     imprintH: "Legal notice", privacyH: "Privacy", legalDesc: (h) => `${h} of MEDER & TAL Partnerschaft von Rechtsanwälten, Genoa.`,
   },
 };
 
+// absolute address of a page, for search engines
+const url = (lang, key) => SITE + (lang === "en" ? "en/" : "") + (key === "home" ? "" : L[lang].files[key]);
+
+// structured data on each home page: the firm as a legal service, with its two partners
+const jsonLd = (t) => `<script type="application/ld+json">${JSON.stringify({
+  "@context": "https://schema.org", "@type": "LegalService", "@id": SITE + "#kanzlei",
+  name: "Meder & Tal", legalName: "MEDER & TAL Partnerschaft von Rechtsanwälten",
+  url: url(t.lang, "home"), description: t.home.desc.replace(/&amp;/g, "&"),
+  email: firm.email, telephone: firm.tel.replace("tel:", ""),
+  address: { "@type": "PostalAddress", streetAddress: "Via Corsica 15", postalCode: "16128", addressLocality: "Genova", addressCountry: "IT" },
+  knowsAbout: t.expertise.areas.map(([a]) => a),
+  member: people.map((p) => ({ "@type": "Person", name: p.name, jobTitle: t.role, email: p.email, telephone: p.tel.replace("tel:", ""), sameAs: [p.linkedin] })),
+}).replace(/</g, "\\u003c")}</script>\n`;
+
 /* ---------------------------------------------------------------- the shell */
 function site(t) {
   const f = t.files, A = t.A, other = t === L.de ? L.en : L.de;
-  const otherHref = (key) => (t === L.de ? "en/" : "../") + other.files[key];
+  const otherHref = (key) => (t === L.de ? "en/" : "../") + (other.files[key] || other.files.home);
   const outDir = join(root, t.dir);
   mkdirSync(outDir, { recursive: true });
 
@@ -187,16 +252,20 @@ function site(t) {
 <title>${title}</title>
 <meta name="description" content="${description}">
 <meta name="color-scheme" content="dark">
-<link rel="alternate" hreflang="${t.lang}" href="${f[key]}">
-<link rel="alternate" hreflang="${other.lang}" href="${otherHref(key)}">
-<link rel="icon" href="${A}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${A}site.css">
-<script>document.documentElement.classList.add('js')</script>
-</head>`;
+${key === "notfound" ? `<meta name="robots" content="noindex">` : `<link rel="canonical" href="${url(t.lang, key)}">
+<link rel="alternate" hreflang="de" href="${url("de", key)}">
+<link rel="alternate" hreflang="en" href="${url("en", key)}">
+<link rel="alternate" hreflang="x-default" href="${url("de", key)}">`}
+<link rel="preload" href="${A}fonts/newsreader-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${A}fonts/inter-tight-400.woff2" as="font" type="font/woff2" crossorigin>
+${key === "home" ? `<link rel="preload" href="${A}media/acquario-poster.webp" as="image" fetchpriority="high">\n` : ""}<link rel="icon" href="${A}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${A}bundle.css?v=${CSS_V}">
+<script>${JS_FLAG}</script>
+${ANALYTICS.domain ? `<script defer data-domain="${ANALYTICS.domain}" src="${ANALYTICS.src}"></script>\n` : ""}${key === "home" ? jsonLd(t) : ""}</head>`;
 
   const chrome = (key) => {
     const links = Object.keys(t.nav).map((k) => `<li><a href="${f[k]}"${k === key ? ' aria-current="page"' : ""}>${t.nav[k]}</a></li>`).join("");
-    const sw = `<a class="lang" href="${otherHref(key)}" hreflang="${other.lang}" lang="${other.lang}" aria-label="${t.switchName}">${t.switchLabel}</a>`;
+    const sw = `<a class="lang" href="${otherHref(key)}" hreflang="${other.lang}" lang="${other.lang}">${t.switchLabel}<span class="visually-hidden"> (${t.switchName})</span></a>`;
     return `<a class="skip" href="#inhalt">${t.skip}</a>
 <header class="chrome" data-chrome>
   <div class="banner"><div class="container"><span>${t.banner}</span><span class="banner__more"><a href="mailto:${firm.email}">${firm.email}</a></span></div></div>
@@ -224,7 +293,7 @@ function site(t) {
       const base = cls.split(/\s+/).filter((c) => c && c !== "light" && c !== "grained").join(" ");
       return `<section class="${base}${i++ % 2 ? " light" : ""}"`;
     });
-    writeFileSync(join(outDir, f[key]), `<!doctype html>
+    let html = `<!doctype html>
 <html lang="${t.lang}">
 ${head(title, description, key)}
 <body>
@@ -233,10 +302,13 @@ ${chrome(key)}
 ${main}
 </main>
 ${colophon(i % 2 ? "light" : "")}
-<script src="${A}site.js" defer></script>
+<script src="${A}site.js?v=${JS_V}" defer></script>
 </body>
 </html>
-`);
+`;
+    // the 404 page is served at any address, so its links and assets point from the site root
+    if (key === "notfound") html = html.replace(/\b(href|src)="(?!https?:|mailto:|tel:|#|\/|data:)/g, '$1="/');
+    writeFileSync(join(outDir, f[key]), html);
   }
 
   // the hero: over the aquarium on the home page, over Genoa on About, on plain ground elsewhere
@@ -251,10 +323,11 @@ ${colophon(i % 2 ? "light" : "")}
   const ctaBtn = `<a class="btn btn--primary" href="${f.contact}">${t.cta}</a>`;
   const aquarium = `<video muted loop playsinline autoplay preload="auto" poster="${A}media/acquario-poster.webp" aria-label="${t.film}" data-film>
   <source src="${A}media/acquario.webm" type="video/webm"><source src="${A}media/acquario.mp4" type="video/mp4"></video>`;
-  const genoa = `<img class="mono" src="${A}img/photo-f74488434.webp" alt="${t.genoa}" width="1920" height="1395">`;
+  const genoaSet = `srcset="${A}img/photo-f74488434-960.webp 960w, ${A}img/photo-f74488434.webp 1920w"`;
+  const genoa = `<img class="mono" src="${A}img/photo-f74488434.webp" ${genoaSet} sizes="100vw" alt="${t.genoa}" width="1920" height="1395" fetchpriority="high">`;
 
-  const partnerPrint = (p) => `<article class="partner" id="${p.id}">
-  <figure class="print is-pending"><div class="print__frame" style="--ratio: 6 / 5"><img src="${A}img/${p.id}.webp" alt="${t.portrait(p.name)}" width="1400" height="1167" loading="lazy"></div></figure>
+  const partnerPrint = (p, near) => `<article class="partner" id="${p.id}">
+  <figure class="print is-pending"><div class="print__frame" style="--ratio: 6 / 5"><img src="${A}img/${p.id}-700.webp" srcset="${A}img/${p.id}-700.webp 700w, ${A}img/${p.id}-1050.webp 1050w, ${A}img/${p.id}.webp 1400w" sizes="(max-width: 40rem) 100vw, 46vw" alt="${t.portrait(p.name)}" width="1400" height="1167" ${near ? 'fetchpriority="high"' : 'loading="lazy"'}></div></figure>
   <h3>${p.name}</h3>
   <p class="role">${t.role}</p>
   <dl class="sheet">
@@ -373,7 +446,7 @@ ${ledge({ h1: T.h1, lead: T.lead, actions: ctaBtn })}
 <section class="section" aria-labelledby="partner-h">
   <div class="container">
     <h2 id="partner-h" class="visually-hidden">${T.partnersH}</h2>
-    <div class="pair">${people.map(partnerPrint).join("")}</div>
+    <div class="pair">${people.map((p) => partnerPrint(p, true)).join("")}</div>
   </div>
 </section>
 
@@ -426,7 +499,7 @@ ${people.map((p) => `      <div class="sheet__row"><dt>${p.name}</dt><dd><a href
 <section class="section" aria-labelledby="ort-h">
   <div class="container split">
     <div><h2 id="ort-h">${C.placeH}</h2><p style="margin-top: var(--space-lg)">${C.place} <a href="https://www.openstreetmap.org/search?query=Via%20Corsica%2015%2016128%20Genova">${C.way}</a></p></div>
-    <figure class="print is-pending"><div class="print__frame" style="--ratio: 4 / 3"><img src="${A}img/photo-f74488434.webp" alt="${t.genoa}" width="1920" height="1395" loading="lazy"></div><figcaption><span>${t.genoaCap}</span><span>Bbruno, CC BY-SA 4.0</span></figcaption></figure>
+    <figure class="print is-pending"><div class="print__frame" style="--ratio: 4 / 3"><img src="${A}img/photo-f74488434-960.webp" ${genoaSet} sizes="(max-width: 60rem) 100vw, 56vw" alt="${t.genoa}" width="1920" height="1395" loading="lazy"></div><figcaption><span>${t.genoaCap}</span><span>Bbruno, CC BY-SA 4.0</span></figcaption></figure>
   </div>
 </section>`);
 
@@ -441,15 +514,30 @@ ${body}
   </div>
 </section>`);
   legal("imprint", t.imprintH, t === L.de ? imprintDe : imprintEn);
-  legal("privacy", t.privacyH, privacy[t.lang].filter((b) => b.t !== "title").map((b) => b.t === "h" ? `<h2>${esc(b.x)}</h2>` : b.t === "ul" ? `<ul>${b.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p>${esc(b.x)}</p>`).join("\n"));
+  // the firm's privacy statement, with the contact form added to the website part (section 1) and, once
+  // statistics are switched on, section 4 describing them
+  const blocks = privacy[t.lang].filter((b) => b.t !== "title");
+  blocks.splice(blocks.findIndex((b) => b.t === "h" && /^2\. (Weitergabe von Daten|Transfer of data)$/.test(b.x)), 0, ...t.privacyForm);
+  if (ANALYTICS.domain) {
+    const at = blocks.findIndex((b) => b.t === "h" && b.x === t.privacyStatsH);
+    blocks.splice(at + 1, 1, ...t.privacyStats.map((x) => ({ t: "p", x })));
+  }
+  legal("privacy", t.privacyH, blocks.map((b) => b.t === "h" ? `<h2>${esc(b.x)}</h2>` : b.t === "h3" ? `<h3>${esc(b.x)}</h3>` : b.t === "ul" ? `<ul>${b.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p>${esc(b.x)}</p>`).join("\n"));
+
+  /* ---------------------------------------------------------------- 404, one page for both languages */
+  if (t.notFound) {
+    const N = t.notFound;
+    page("notfound", N.title, N.desc, `
+${ledge({ h1: N.h1, lead: N.lead, actions: `<a class="btn btn--primary" href="${f.home}">${N.home}</a><a class="btn" href="en/index.html" lang="en">${N.en}</a>` })}`);
+  }
 }
 
-const imprintDe = `<p>Angaben zur Partnerschaft, nach § 5 TMG und § 2 DL-InfoV</p>
+const imprintDe = `<p>Angaben zur Partnerschaft nach § 5 DDG und § 2 DL-InfoV</p>
 <p>Name und Rechtsform: MEDER &amp; TAL Partnerschaft von Rechtsanwälten<br>Sitz: Via Corsica 15, 16128 Genua, Italien<br>Registrierung: AG Frankfurt am Main, PR 2015<br>Partner: Dr. Manuel Meder, Dr. Michael Tal<br>E-Mail: <a href="mailto:info@medertal.com">info@medertal.com</a><br>Umsatzsteuer-Identifikationsnummer: DE282750208<br>Berufshaftpflichtversicherung: R+V Allgemeine Versicherung AG, Raiffeisenplatz 1, 65189 Wiesbaden</p>
 <h2>Rechtsanwälte</h2>
 <p>Zuständige Kammer ist die Rechtsanwaltskammer Frankfurt am Main. Die Anschrift der Kammer findet sich unter www.rechtsanwaltskammer.de.</p>
 <p>Alle Rechtsanwälte sind in der Bundesrepublik Deutschland zugelassen.</p>
-<p>Die maßgeblichen berufsrechtlichen Regelungen sind u.a. die Bundesrechtsanwaltsordnung, die Berufsordnung, die Fachanwaltsordnung, das Rechtsanwaltsvergütungsgesetz und die Berufsregeln der Rechtsanwälte der Europäischen Union. Sie finden sich unter <a href="https://www.brak.de">www.brak.de</a> in der Rubrik „Informationspflichten gemäß § 5 TMG“.</p>
+<p>Die maßgeblichen berufsrechtlichen Regelungen sind u.a. die Bundesrechtsanwaltsordnung, die Berufsordnung, die Fachanwaltsordnung, das Rechtsanwaltsvergütungsgesetz und die Berufsregeln der Rechtsanwälte der Europäischen Union. Sie finden sich unter <a href="https://www.brak.de">www.brak.de</a>.</p>
 <h2>Urheberrecht</h2>
 <p>Das Urheberrecht an dem Inhalt dieser Webseite oder Teilen davon steht MEDER &amp; TAL oder demjenigen zu, dem MEDER &amp; TAL ein entsprechendes Nutzungsrecht eingeräumt hat.</p>
 <p>Einzelne Seiten dieser Webseite dürfen zum ausschließlichen Gebrauch innerhalb Ihres Unternehmens heruntergeladen, vorübergehend gespeichert und/oder gedruckt werden.</p>
@@ -461,12 +549,12 @@ const imprintDe = `<p>Angaben zur Partnerschaft, nach § 5 TMG und § 2 DL-InfoV
 <p>Etwaige rechtliche Hinweise auf dieser Seite sowie alle Fragen und Streitigkeiten im Zusammenhang mit dieser Webseite unterliegen dem Recht der Bundesrepublik Deutschland.</p>`;
 
 const imprintEn = `<p>This is a translation for convenience. The <a href="../impressum.html">German legal notice</a> is the binding version.</p>
-<p>Information on the partnership under § 5 TMG and § 2 DL-InfoV</p>
+<p>Information on the partnership under § 5 DDG (German Digital Services Act) and § 2 DL-InfoV</p>
 <p>Name and legal form: MEDER &amp; TAL Partnerschaft von Rechtsanwälten (partnership of lawyers)<br>Office: Via Corsica 15, 16128 Genoa, Italy<br>Register: Local Court of Frankfurt am Main, PR 2015<br>Partners: Dr. Manuel Meder, Dr. Michael Tal<br>Email: <a href="mailto:info@medertal.com">info@medertal.com</a><br>VAT identification number: DE282750208<br>Professional liability insurance: R+V Allgemeine Versicherung AG, Raiffeisenplatz 1, 65189 Wiesbaden, Germany</p>
 <h2>Lawyers</h2>
 <p>The competent bar association is the Rechtsanwaltskammer Frankfurt am Main. Its address can be found at www.rechtsanwaltskammer.de.</p>
 <p>All lawyers are admitted in the Federal Republic of Germany.</p>
-<p>The relevant professional rules include the Federal Lawyers' Act (BRAO), the Professional Code of Conduct (BORA), the Specialist Lawyers' Regulations (FAO), the Lawyers' Remuneration Act (RVG) and the Code of Conduct for European Lawyers. They can be found at <a href="https://www.brak.de">www.brak.de</a> under “Informationspflichten gemäß § 5 TMG”.</p>
+<p>The relevant professional rules include the Federal Lawyers' Act (BRAO), the Professional Code of Conduct (BORA), the Specialist Lawyers' Regulations (FAO), the Lawyers' Remuneration Act (RVG) and the Code of Conduct for European Lawyers. They can be found at <a href="https://www.brak.de">www.brak.de</a>.</p>
 <h2>Copyright</h2>
 <p>The copyright in the content of this website, or parts of it, belongs to MEDER &amp; TAL or to whoever MEDER &amp; TAL has granted a corresponding right of use.</p>
 <p>Individual pages of this website may be downloaded, temporarily stored and/or printed for use exclusively within your company.</p>
@@ -479,4 +567,82 @@ const imprintEn = `<p>This is a translation for convenience. The <a href="../imp
 
 site(L.de);
 site(L.en);
-console.log("built 7 pages in German and 7 in English");
+
+/* ---------------------------------------------------------------- for search engines */
+const keys = ["home", "about", "expertise", "team", "contact", "imprint", "privacy"];
+writeFileSync(join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${["de", "en"].flatMap((lang) => keys.map((k) => `  <url><loc>${url(lang, k)}</loc><lastmod>${TODAY}</lastmod>${["de", "en"].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${url(l, k)}"/>`).join("")}<xhtml:link rel="alternate" hreflang="x-default" href="${url("de", k)}"/></url>`)).join("\n")}
+</urlset>
+`);
+writeFileSync(join(root, "robots.txt"), `User-agent: *
+Disallow: /kontakt.php
+Sitemap: ${SITE}sitemap.xml
+`);
+
+/* ---------------------------------------------------------------- the server (Apache: IONOS, Strato, All-Inkl and most classic hosts) */
+const siteHost = new URL(SITE).hostname;
+const otherHost = siteHost.startsWith("www.") ? siteHost.slice(4) : "www." + siteHost; // the address that redirects to SITE
+const extra = ANALYTICS.domain ? " " + new URL(ANALYTICS.src).origin : "";
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'sha256-${createHash("sha256").update(JS_FLAG).digest("base64")}'${extra}`,
+  "style-src 'self' 'unsafe-inline'", "img-src 'self' data:", "font-src 'self'", "media-src 'self'",
+  `connect-src 'self'${extra}`, `form-action 'self'${FORM_ENDPOINT ? "" : " mailto:"}`,
+  "frame-ancestors 'none'", "base-uri 'self'", "object-src 'none'",
+].join("; ");
+writeFileSync(join(root, ".htaccess"), `# Meder & Tal: server rules for Apache. Generated by build.mjs; edit there.
+# Every rule here needs only "AllowOverride FileInfo", which shared hosts grant.
+
+AddDefaultCharset utf-8
+AddType image/webp .webp
+AddType font/woff2 .woff2
+AddType video/webm .webm
+ErrorDocument 404 /404.html
+
+# HTTPS always, and always the one address in SITE (with or without www). (Skipped on a local test server.)
+# If the host already forces HTTPS in its control panel and this causes a redirect loop, delete these lines.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} !^(localhost|127\\.0\\.0\\.1)(:\\d+)?$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  RewriteCond %{HTTP_HOST} ^${otherHost.replace(/\./g, "\\.")}$ [NC]
+  RewriteRule ^ ${SITE.replace(/\/$/, "")}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Files that belong to the build, not to the visitors
+RedirectMatch 404 "(^|/)\\.(?!well-known/)"
+RedirectMatch 404 "(?i)/(build\\.mjs|privacy\\.json|readme\\.md|tokens\\.css|base\\.css|fonts\\.css|site\\.css)$"
+RedirectMatch 404 "^/(fonts|img|media)/?$"
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+  Header always set Content-Security-Policy "${csp}"
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on' || %{HTTP:X-Forwarded-Proto} == 'https'"
+  # pages are always checked for a newer version; the stylesheet and script carry a version in their address
+  <FilesMatch "\\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\\.(css|js|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\\.(webp|svg|mp4|webm)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/javascript application/javascript image/svg+xml application/xml text/plain
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml application/xml text/plain
+</IfModule>
+`);
+
+console.log("built 7 pages in German, 7 in English, a 404, sitemap.xml, robots.txt, .htaccess and bundle.css");

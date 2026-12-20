@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /kontakt.php
+Sitemap: https://www.medertal.com/sitemap.xml

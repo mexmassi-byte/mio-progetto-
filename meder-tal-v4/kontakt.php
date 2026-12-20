@@ -21,7 +21,12 @@ function done(int $code, bool $ok, string $back, bool $json): void {
   exit;
 }
 
-if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { header('Allow: POST'); done(405, false, $back, $wantsJson); }
+// someone who opens this address directly is sent to the form, without an error message
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+  header('Allow: POST');
+  if (!$wantsJson) { header('Location: ' . $back, true, 303); exit; }
+  done(405, false, $back, true);
+}
 
 // a field people never see: bots fill it in, they get a polite "ok" and nothing is sent
 if (trim((string)($_POST['website'] ?? '')) !== '') done(200, true, $back, $wantsJson);
