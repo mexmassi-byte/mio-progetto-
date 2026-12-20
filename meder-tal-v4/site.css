@@ -272,6 +272,7 @@ html:not(.js) .signature__fill { -webkit-mask-image: none; mask-image: none; }
 .field__hint { margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
 .enquiry__send { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); }
 .enquiry__note { max-width: 42ch; font-size: var(--text-sm); color: var(--color-muted); }
+.enquiry__trap { position: absolute; left: -100vw; width: 1px; height: 1px; overflow: hidden; }
 .enquiry__status:empty { display: none; }
 .enquiry__status { padding: var(--space-md) 0; border-top: var(--rule-hair) solid var(--color-ink); }
 @media (max-width: 40rem) { .enquiry__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } .enquiry__send .btn { flex: 1 1 100%; } }

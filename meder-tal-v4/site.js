@@ -105,6 +105,10 @@
   var form = document.querySelector('[data-enquiry]');
   if (!form) return;
   var d = form.dataset, status = form.querySelector('.enquiry__status');
+  var failed = function () { status.innerHTML = ''; status.append(d.failed + ' '); var a = document.createElement('a'); a.href = 'mailto:' + d.to; a.textContent = d.to; status.append(a, '.'); };
+  // back from the script without JavaScript: say how it went
+  if (/[?&]gesendet=1/.test(location.search)) status.textContent = d.sent;
+  if (/[?&]fehler=1/.test(location.search)) failed();
   var check = function (input, msg, ok) {
     var err = document.getElementById(input.id + '-err');
     input.setAttribute('aria-invalid', String(!ok)); err.textContent = ok ? '' : msg; return ok;
@@ -127,8 +131,9 @@
     }
     var btn = form.querySelector('[type="submit"]'); btn.setAttribute('aria-disabled', 'true');
     fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); status.textContent = d.sent; })
-      .catch(function () { status.innerHTML = ''; status.append(d.failed + ' '); var a = document.createElement('a'); a.href = 'mailto:' + d.to; a.textContent = d.to; status.append(a, '.'); })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(r.status); }); })
+      .then(function () { form.reset(); status.textContent = d.sent; })
+      .catch(failed)
       .then(function () { btn.removeAttribute('aria-disabled'); });
   });
 })();

@@ -7,9 +7,9 @@ import { fileURLToPath } from "node:url";
 const root = dirname(fileURLToPath(import.meta.url));
 const privacy = JSON.parse(readFileSync(join(root, "privacy.json"), "utf8"));
 
-// Where the contact form posts. Empty: the form opens the visitor's mail program with the message
-// already written (works without any service). Set to a form service URL (e.g. Formspree) to send directly.
-const FORM_ENDPOINT = "";
+// Where the contact form posts: kontakt.php sends it to the firm by email (needs a host with PHP).
+// Empty: the form opens the visitor's mail program with the message already written instead.
+const FORM_ENDPOINT = "kontakt.php";
 
 const firm = { email: "info@medertal.com", phone: "+49 151 423 25468", tel: "tel:+4915142325468" };
 const people = [
@@ -387,8 +387,10 @@ ${ledge({ h1: T.h1, lead: T.lead, actions: ctaBtn })}
 
   /* ---------------------------------------------------------------- Contact, with the short form */
   const C = t.contact, F = C.form;
-  const form = `<form class="enquiry" data-enquiry action="${FORM_ENDPOINT || `mailto:${firm.email}?subject=${encodeURIComponent(F.subject)}`}" method="post"${FORM_ENDPOINT ? "" : ' enctype="text/plain"'} novalidate
+  const form = `<form class="enquiry" data-enquiry action="${FORM_ENDPOINT ? A + FORM_ENDPOINT : `mailto:${firm.email}?subject=${encodeURIComponent(F.subject)}`}" method="post"${FORM_ENDPOINT ? "" : ' enctype="text/plain"'} novalidate
       data-to="${firm.email}" data-subject="${F.subject}" data-mailto="${F.mailto}" data-sent="${F.sent}" data-failed="${F.failed}" data-err-name="${F.errName}" data-err-email="${F.errEmail}">
+      <input type="hidden" name="lang" value="${t.lang}">
+      <p class="enquiry__trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
       <fieldset class="enquiry__topics">
         <legend>${F.topic}</legend>
         <div class="chips">

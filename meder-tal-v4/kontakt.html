@@ -29,8 +29,10 @@
 <section class="section contact-top" aria-labelledby="hero-h">
   <div class="container split split--top">
     <div><h1 id="hero-h" class="contact__h1">Erstgespräch vereinbaren</h1><p class="contact__lead">Schreib uns in zwei Sätzen, worum es geht. Für das Mandat bekommst Du vorab einen Festpreis.</p></div>
-    <form class="enquiry" data-enquiry action="mailto:info@medertal.com?subject=Erstgespr%C3%A4ch" method="post" enctype="text/plain" novalidate
+    <form class="enquiry" data-enquiry action="kontakt.php" method="post" novalidate
       data-to="info@medertal.com" data-subject="Erstgespräch" data-mailto="Dein E-Mail-Programm öffnet sich mit der fertigen Nachricht. Du musst sie nur noch absenden." data-sent="Danke. Deine Anfrage ist angekommen, wir melden uns innerhalb eines Werktags." data-failed="Das hat nicht geklappt. Schreib uns bitte direkt an" data-err-name="Bitte gib Deinen Namen an." data-err-email="Bitte gib eine gültige E-Mail-Adresse an.">
+      <input type="hidden" name="lang" value="de">
+      <p class="enquiry__trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
       <fieldset class="enquiry__topics">
         <legend>Worum geht es?</legend>
         <div class="chips">

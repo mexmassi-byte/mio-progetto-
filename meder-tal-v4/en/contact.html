@@ -29,8 +29,10 @@
 <section class="section contact-top" aria-labelledby="hero-h">
   <div class="container split split--top">
     <div><h1 id="hero-h" class="contact__h1">Book a first meeting</h1><p class="contact__lead">Tell us in two sentences what it is about. You get a fixed fee for the mandate up front.</p></div>
-    <form class="enquiry" data-enquiry action="mailto:info@medertal.com?subject=First%20meeting" method="post" enctype="text/plain" novalidate
+    <form class="enquiry" data-enquiry action="../kontakt.php" method="post" novalidate
       data-to="info@medertal.com" data-subject="First meeting" data-mailto="Your email program opens with the message written. You only need to send it." data-sent="Thank you. Your request has arrived, we will get back to you within one working day." data-failed="That did not work. Please write to us directly at" data-err-name="Please enter your name." data-err-email="Please enter a valid email address.">
+      <input type="hidden" name="lang" value="en">
+      <p class="enquiry__trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
       <fieldset class="enquiry__topics">
         <legend>What is it about?</legend>
         <div class="chips">

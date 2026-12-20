@@ -20,5 +20,10 @@ Material der Kanzlei); die Datenschutzerklärung beschreibt noch Cookies der alt
 ## Zweisprachig und Kontaktformular
 
 - Deutsch liegt im Hauptordner, Englisch in `en/`. Beide Sprachen entstehen aus `build.mjs` (Objekt `L`); der Sprachwechsel oben rechts führt jeweils auf dieselbe Seite in der anderen Sprache.
-- Das Formular auf der Kontaktseite öffnet ohne weitere Einrichtung das E-Mail-Programm des Besuchers mit fertiger Nachricht an info@medertal.com.
-  Damit es direkt sendet: bei einem Formulardienst (z. B. Formspree) ein Formular anlegen, dessen URL in `FORM_ENDPOINT` oben in `build.mjs` eintragen, `node build.mjs` ausführen und den Dienst in der Datenschutzerklärung nennen.
+- Das Formular auf der Kontaktseite schickt Anfragen über `kontakt.php` per E-Mail an info@medertal.com. Gespeichert wird nichts.
+  - Der Webspace muss PHP mit `mail()` können (IONOS, Strato, All-Inkl und fast alle klassischen Hoster). `kontakt.php` liegt im Hauptordner und bedient Deutsch und Englisch.
+  - Oben in `kontakt.php` stehen Empfänger (`TO`) und Absender (`FROM`). Der Absender sollte eine Adresse der Domain sein, auf der die Seite läuft, sonst landen Mails im Spam.
+  - Schutz gegen Spam-Bots: ein unsichtbares Feld; wer es ausfüllt, bekommt ein "ok", es wird aber nichts versendet.
+  - Ohne JavaScript funktioniert es auch: das Skript leitet zurück auf die Kontaktseite und meldet Erfolg oder Fehler.
+  - Auf einem Hoster ohne PHP (z. B. GitHub Pages) `FORM_ENDPOINT = ""` in `build.mjs` setzen und neu bauen: dann öffnet das Formular das E-Mail-Programm.
+  - Vor dem Start nach dem Hochladen einmal selbst eine Anfrage senden und prüfen, ob sie ankommt.
