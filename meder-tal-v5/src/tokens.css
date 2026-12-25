@@ -1,0 +1,49 @@
+/* Schriften: Archivo (Text und Titel, Breite 62–125) und eine kleine eigene Datei nur für das „&“ (Baskervville Italic).
+   Durch unicode-range nimmt jedes „&“ auf der Seite automatisch die klassische Form an. */
+@font-face { font-family: "Und"; src: url("fonts/und.woff2") format("woff2"); font-weight: 400 700; font-stretch: 62% 125%; font-display: swap; unicode-range: U+26; }
+@font-face { font-family: "Archivo"; src: url("fonts/archivo.woff2") format("woff2"); font-weight: 400 700; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "Archivo Ersatz"; src: local("Arial"), local("Helvetica"), local("Liberation Sans"); ascent-override: 87.8%; descent-override: 21%; line-gap-override: 0%; }
+
+:root {
+  /* Farben: nur Schwarz und Weiß. Alles Bunte kommt aus den vier echten Bildern. */
+  --schwarz: #000;
+  --weiss: #fff;
+  --grund: var(--weiss);
+  --tinte: var(--schwarz);
+
+  --schrift: "Und", "Archivo", "Archivo Ersatz", system-ui, sans-serif;
+
+  /* Größen */
+  --text-klein: 0.9375rem;
+  --text: 1.0625rem;
+  --text-lead: clamp(1.1875rem, 1.55vw, 1.5rem);
+  --text-titel: clamp(1.375rem, 2.1vw, 2rem);
+  --text-h2: clamp(2.375rem, 6.1vw, 6rem);
+  --text-h1: clamp(2.625rem, 8.2vw, 8rem);
+
+  /* Abstände */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-4xl: 9rem;
+  --rand: clamp(1.25rem, 3.9vw, 3.5rem);
+  --seite: 88rem;
+
+  /* Bewegung */
+  --kurz: 0.18s;
+  --mittel: 0.42s;
+  --lang: 0.9s;
+  --raus: cubic-bezier(0.16, 1, 0.3, 1);
+  --rein: cubic-bezier(0.7, 0, 0.84, 0);
+  --hin: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Ebenen */
+  --z-inhalt: 1;
+  --z-oben: 10;
+  --z-kopf: 300;
+}
