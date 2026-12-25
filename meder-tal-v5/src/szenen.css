@@ -31,7 +31,7 @@
 .paare[data-bewegt] .paar__l { right: calc(50% + var(--gl)); padding-left: 0.04em; }
 .paare[data-bewegt] .paar__r { left: calc(50% + var(--gr)); padding-right: 0.04em; }
 .paare[data-bewegt] .paar__l span, .paare[data-bewegt] .paar__r span { display: block; will-change: transform; }
-.paare[data-bewegt] .paar__text { position: absolute; left: var(--rand); bottom: 14.5svh; width: calc(50% - var(--und-b) * 0.5 - var(--rand) - 1.25rem); margin: 0; font-size: clamp(1.0625rem, 1.4vw, 1.5rem); }
+.paare[data-bewegt] .paar__text { position: absolute; left: var(--rand); bottom: 14.5svh; width: calc(50% - var(--und-b) * 0.5 - var(--rand) - 1.25rem); margin: 0; font-size: clamp(1.0625rem, 1.3vw, 1.5rem); }
 .paare[data-bewegt] .paare__weiter { position: absolute; left: var(--rand); bottom: 8.5svh; z-index: 4; padding: 0; opacity: 0; visibility: hidden; transition: opacity var(--mittel) linear, visibility 0s var(--mittel); }
 .paare[data-bewegt] .paare__weiter[data-da] { opacity: 1; visibility: visible; transition: opacity var(--mittel) linear; }
 .paare[data-bewegt] .paare__stopp { left: auto; right: var(--rand); bottom: auto; top: 5.25rem; }
