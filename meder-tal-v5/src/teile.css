@@ -28,8 +28,11 @@
 .menue .und { top: 50%; width: min(19vw, 34svh); transform: translate(-50%, -50%); }
 .menue__haelfte--s .und { left: 100%; }
 .menue__haelfte--w .und { left: 0; }
-.menue__marke { position: absolute; left: var(--rand); top: 0; display: flex; align-items: center; height: 4.5rem; font-size: 1.375rem; font-weight: 500; letter-spacing: -0.03em; text-decoration: none; }
-.menue__zu { position: absolute; right: var(--rand); top: 0; display: flex; align-items: center; height: 4.5rem; padding: 0; border: 0; background: none; font-weight: 500; }
+.menue__marke { position: absolute; left: var(--rand); top: 0; display: flex; align-items: center; height: var(--kopf); font-size: var(--text-lead); font-weight: 500; letter-spacing: -0.03em; text-decoration: none; }
+/* „Schließen“ steht genau dort, wo vorher „Menü“ stand: derselbe weiße Block in der Ecke, über beiden Hälften */
+.menue__zu { --tinte: var(--schwarz); position: absolute; right: 0; top: 0; z-index: 1; display: flex; align-items: center; height: var(--kopf); padding: 0 var(--rand) 0 var(--space-lg); border: 0; background: var(--weiss); color: var(--schwarz); font-weight: 500; }
+.menue__zu:focus-visible { outline-offset: -8px; }
+.menue[data-da] { overflow: hidden auto; }                                      /* erst wenn die Hälften stehen: reicht der Platz nicht, lässt sich das Menü rollen */
 .menue__zu:hover { text-decoration: underline; }
 .menue__seiten a { display: block; width: fit-content; padding-block: 0.08em; font-size: min(4.7vw, 9svh, 5.25rem); font-weight: 480; font-stretch: 100%; line-height: 1.08; letter-spacing: -0.035em; text-decoration: none; transition: font-stretch var(--mittel) var(--raus); }
 .menue__seiten a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
@@ -42,7 +45,7 @@
   .menue__seiten:hover a { font-stretch: 78%; }
   .menue__seiten a:hover { font-stretch: 125%; }
 }
-@media (max-width: 56.24rem) {
+@media (max-width: 56.24rem) and (orientation: portrait) {
   .menue { grid-template-columns: minmax(0, 1fr); grid-template-rows: 56fr 44fr; }
   .menue__haelfte { padding-block: 4.5rem var(--space-lg); }
   .menue__haelfte--s { transform: translateY(var(--weg)); }
@@ -50,12 +53,13 @@
   .menue .und { left: 80%; width: 34vw; }
   .menue__haelfte--s .und { left: 80%; top: 100%; }
   .menue__haelfte--w .und { left: 80%; top: 0; }
-  .menue__marke, .menue__zu { height: 4rem; }
-  .menue__marke { font-size: 1.25rem; }
-  .menue__zu { color: var(--weiss); }
   .menue__seiten a { font-size: min(11vw, 6.2svh); }
   .menue__kontakt { gap: var(--space-md); }
-  .menue__kontakt .tel { font-size: 1.375rem; }
+}
+/* quer gehaltene Handys: die Hälften bleiben nebeneinander, alles rückt zusammen */
+@media (max-height: 34rem) and (orientation: landscape) {
+  .menue__haelfte { padding-block: var(--kopf) var(--space-md); }
+  .menue__kontakt { gap: var(--space-md); }
 }
 
 /* ---------------------------------------------------------------- Knöpfe

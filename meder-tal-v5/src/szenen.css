@@ -37,13 +37,13 @@
 .paare[data-bewegt] .paare__stopp { left: auto; right: var(--rand); bottom: auto; top: 5.25rem; }
 .paare[data-bewegt] .paare__stopp[data-hell] { color: var(--schwarz); }
 
-@media (min-width: 56.25rem) {
+@media (min-width: 56.25rem), (min-aspect-ratio: 1301/1000) {
   .paare[data-bewegt] .paare__kopf { position: absolute; inset: 0 0 auto; height: 100svh; background: none; color: var(--weiss); pointer-events: none; }
   .paare[data-bewegt] .paare__kopf[data-misch] { mix-blend-mode: difference; }
   .paare[data-bewegt] .paare__kopf .breite { position: absolute; inset: auto 0 0; padding-block: 0 11svh; }
   .paare[data-bewegt] .paare__kopf h2 { max-width: 7.2em; }
 }
-@media (max-width: 56.24rem) {
+@media (max-width: 56.24rem) and (max-aspect-ratio: 13/10) {
   .paare[data-bewegt] .paare__bahn { height: 380svh; }
   .paare[data-bewegt] .paar__l { right: auto; left: var(--rand); }
   .paare[data-bewegt] .paar__r { left: auto; right: var(--rand); top: var(--wy2); }
@@ -51,6 +51,13 @@
   .paare[data-bewegt] .paare__weiter { bottom: 4svh; }
   .paare[data-bewegt] .paare__stopp { top: 4.5rem; }
 }
+/* quer gehaltenes Handy: Wörter links und rechts vom „&“ wie am Desktop, der Satz steht direkt unter dem linken Wort */
+@media (min-aspect-ratio: 1301/1000) and (max-width: 56.24rem), (min-aspect-ratio: 1301/1000) and (max-height: 34rem) {
+  .paare[data-bewegt] .paar__text { top: calc(var(--wy) + var(--w) * 1.4); bottom: auto; font-size: var(--text-klein); hyphens: auto; overflow-wrap: break-word; }
+  .paare[data-bewegt] .paare__weiter { bottom: 4svh; }
+  .paare[data-bewegt] .paare__stopp { top: auto; bottom: 4svh; }
+}
+@media (max-width: 40rem) and (min-aspect-ratio: 1301/1000) { .paare[data-bewegt] :is(.paare__weiter, .paare__stopp) { bottom: 0; } }
 
 /* ---------------------------------------------------------------- Festpreis */
 .preis .gross { max-width: 11em; font-size: var(--text-h1); }
@@ -103,6 +110,8 @@
 @media (max-width: 56.24rem) {
   .fuss { padding-top: var(--space-2xl); }
   .fuss__oben, .fuss__klein { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 56.24rem) and (max-aspect-ratio: 13/10) {
   .lettern { flex-direction: column; align-items: flex-start; padding-inline: var(--rand); font-size: calc((100cqi - 2 * var(--rand)) / 3.02); line-height: 0.96; }
   .letter { height: 0.98em; }
   .lettern__zeile > .letter--leer:last-child { display: none; }

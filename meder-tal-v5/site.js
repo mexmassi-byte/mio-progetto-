@@ -122,9 +122,10 @@
       d.toggleAttribute('data-sofort', still || e.detail === 0);                 // mit der Tastatur: sofort, ohne Weg
       if (!d.open) { d.showModal(); doc.body.style.paddingRight = innerWidth - root.clientWidth + 'px'; root.style.overflow = 'hidden'; }
       d.getBoundingClientRect(); d.setAttribute('data-offen', ''); knopf.setAttribute('aria-expanded', 'true');
+      warten = setTimeout(function () { d.setAttribute('data-da', ''); }, still || e.detail === 0 ? 0 : 760);
     };
     var zu = function (sofort) {
-      d.toggleAttribute('data-sofort', still || sofort); d.removeAttribute('data-offen'); knopf.setAttribute('aria-expanded', 'false');
+      d.toggleAttribute('data-sofort', still || sofort); d.removeAttribute('data-offen'); d.removeAttribute('data-da'); knopf.setAttribute('aria-expanded', 'false');
       clearTimeout(warten); warten = setTimeout(function () { d.close(); root.style.overflow = doc.body.style.paddingRight = ''; }, still || sofort ? 0 : 500);
     };
     knopf.addEventListener('click', auf);
@@ -254,7 +255,8 @@
   (function () {
     var el = $('[data-paare]'); if (!el) return;
     var bahn = $('.paare__bahn', el), b = $('.paare__buehne', el), film = $('video', el), blende = $('.paare__blende path', el);
-    var stopp = $('[data-stopp]', el), kopf = $('.paare__kopf', el), weiter = $('.paare__weiter', el), paare = $$('.paare__liste > li', el), schmal = matchMedia('(max-width: 56.24rem)');
+    var stopp = $('[data-stopp]', el), kopf = $('.paare__kopf', el), weiter = $('.paare__weiter', el), paare = $$('.paare__liste > li', el), schmal = matchMedia('(max-width: 56.24rem) and (max-aspect-ratio: 13/10)');
+    var quer = matchMedia('(min-aspect-ratio: 1301/1000) and (max-width: 56.24rem), (min-aspect-ratio: 1301/1000) and (max-height: 34rem)');   // quer gehaltenes Handy
     var halt = still;                                                            // von Hand angehalten
     var zeigStopp = function () { stopp.textContent = halt ? stopp.dataset.start : stopp.dataset.halt; };
     var spiel = function (sicht) { if (!halt && sicht) { var w = film.play(); if (w) w.catch(function () {}); } else film.pause(); };
@@ -266,7 +268,8 @@
 
     el.setAttribute('data-bewegt', '');
     var W, H, s0, s1, F, X, g, my, fw, x0, y0, x1, y1, z1, hoch, A = [375, 460], fenster = 0, akt = -2;
-    var tore;
+    var tore, kx = 0, ky = 0;
+    var aufPapier = function (x, y, e) { try { return blende.isPointInFill(new DOMPoint(x, y)); } catch (f) { return e > 0.2; } };   // liegt hinter dem Knopf schon Papier? Dann wird seine Schrift schwarz
     paare.forEach(function (li, i) {
       var l = $('.paar__l span', li), r = $('.paar__r span', li), t = $('.paar__text', li);
       li._f = new Feder(130, 22, function (x) {
@@ -278,7 +281,7 @@
     });
     var mess = function () {
       W = b.clientWidth; H = b.clientHeight; hoch = schmal.matches;
-      g = hoch ? Math.min(W * 0.9, H * 0.5) : Math.min(W * 0.53, H * 0.81 * 800 / 738);                 // Breite des „&“ am Ende
+      g = hoch ? Math.min(W * 0.9, H * 0.5) : Math.min(W * (quer.matches ? 0.38 : 0.53), H * 0.81 * 800 / 738);                 // Breite des „&“ am Ende
       my = hoch ? H * 0.44 : H * 0.53; s1 = g / 800; s0 = (W * 0.863 + H * 0.505) / 88 * 1.1;
       var T0 = [W / 2 - A[0] * s0, H / 2 - A[1] * s0], T1 = [W / 2 - 400 * s1, my - 369 * s1];
       X = [(T1[0] - T0[0]) / (s0 - s1), (T1[1] - T0[1]) / (s0 - s1)]; F = [T0[0] + s0 * X[0], T0[1] + s0 * X[1]];
@@ -291,10 +294,11 @@
       var weit = Math.max.apply(null, $$('.paar__l, .paar__r', el).map(function (x) { return x.offsetWidth; }));
       var wort = Math.min(hoch ? Math.min(W * 0.2, H * 0.1) : Math.min(W * 0.074, H * 0.15), platz / weit * 100);
       el.style.setProperty('--w', wort + 'px'); el.style.setProperty('--und-b', g + 'px');
-      el.style.setProperty('--wy', (hoch ? my - g * 0.4613 - wort * 1.35 : my - g * 0.4613 + g * 0.9225 * 0.19) + 'px');
+      el.style.setProperty('--wy', (hoch ? my - g * 0.4613 - wort * 1.35 : quer.matches ? Math.max(72, my - g * 0.4613 + 14) : my - g * 0.4613 + g * 0.9225 * 0.19) + 'px');
       el.style.setProperty('--wy2', (my + g * 0.4613 + wort * 0.15) + 'px');
       el.style.setProperty('--gl', (g * 0.24) + 'px'); el.style.setProperty('--gr', (g * 0.205) + 'px');
       tore = hoch ? { a: 0.08, b: 0.86, p: [0.72, 1.38, 2.02] } : { a: 0.34, b: 1.3, p: [1.14, 1.8, 2.48] };
+      kx = stopp.offsetLeft + stopp.offsetWidth / 2; ky = stopp.offsetTop + stopp.offsetHeight / 2;
       fenster = 0; plane();
     };
     var plane = function () { if (!fenster) fenster = requestAnimationFrame(male); };
@@ -309,7 +313,7 @@
         var weg = (r[1] - r[0]) * r[3]; if (weg > 0) k = Math.min(k, klemm((r[2] - r[0]) * r[3] / weg, 0, 1));
       });
       film.style.transform = 'translate(' + (x0 + (x1 - x0) * k).toFixed(2) + 'px,' + (y0 + (y1 - y0) * k).toFixed(2) + 'px) scale(' + (1 + (z1 - 1) * k).toFixed(4) + ')';
-      stopp.toggleAttribute('data-hell', e > 0.42); kopf.toggleAttribute('data-misch', e > 0.002);
+      stopp.toggleAttribute('data-hell', aufPapier((kx - Tx) / s, (ky - Ty) / s, e)); kopf.toggleAttribute('data-misch', e > 0.002);
       var n = q < tore.p[0] ? -1 : q < tore.p[1] ? 0 : q < tore.p[2] ? 1 : 2;
       if (n !== akt) { akt = n; paare.forEach(function (li, i) { li._f[wie](i < n ? 1 : i > n ? -1 : 0); }); weiter.toggleAttribute('data-da', n === 2); }
     }

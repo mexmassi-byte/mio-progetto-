@@ -56,7 +56,7 @@
 
 /* Hochformat: drei Streifen wie am Dom San Lorenzo. Oben Dr. Meder auf Schwarz, dann Dr. Tal auf Weiß, unten der Titel auf Schwarz.
    Links stehen die Namen und dazwischen das „&“, rechts die Gesichter. */
-@media (max-width: 56.24rem), (max-aspect-ratio: 1/1) {
+@media (max-width: 56.24rem) and (max-aspect-ratio: 13/10), (max-aspect-ratio: 1/1) {
   .start, .start:lang(en) { --hoch: max(100svh, 34rem); --a: 33.4%; --c: 66.6%; --und: min(41vw, var(--hoch) * 0.19); --p: min(var(--hoch) * 0.334 - 2.75rem, var(--hoch) * 0.294, 82vw); --wort: min(10.6vw, var(--hoch) * 0.054); }
   .start:lang(en) { --wort: min(10vw, var(--hoch) * 0.054); }
   .start__lage--s { clip-path: polygon(0 0, 100% 0, 100% var(--a), 0 var(--a), 0 var(--c), 100% var(--c), 100% 100%, 0 100%, 0 var(--c), 0 var(--a)); }
@@ -78,7 +78,7 @@
   .js .start__kontakt a { opacity: 1; transform: none; }                       /* am Handy stehen Nummer und E-Mail immer da */
 }
 /* kurze Handys: die Streifen rücken zusammen, damit der Knopf ohne Scrollen zu sehen ist */
-@media (max-width: 40rem) and (max-height: 42rem) {
+@media (max-width: 40rem) and (max-height: 42rem) and (max-aspect-ratio: 13/10) {
   .start, .start:lang(en) { --a: 36%; --c: 63%; --und: min(41vw, var(--hoch) * 0.18); --p: min(var(--hoch) * 0.245, 82vw); }
   .start__person--m { top: 4.4rem; }
   .start h1 { top: calc(var(--c) + 1.6svh); }
@@ -93,4 +93,21 @@
   .start__person, .start__name { font-size: var(--text-lead); }
   .start__person--m { top: 7rem; }
 }
+/* quer gehaltenes Handy: beide Partner nebeneinander wie am Desktop, nur enger, die Kontakte stehen immer da */
+@media (max-width: 56.24rem) and (min-aspect-ratio: 1301/1000), (max-height: 34rem) and (min-aspect-ratio: 1301/1000) {
+  .start, .start:lang(en) { --hoch: max(100svh, 20rem); --h: 62%; --und: min(30vw, var(--hoch) * 0.5); --p: calc(var(--hoch) * 0.62 - 1.25rem); --wort: min(6vw, var(--hoch) * 0.1); --mitte: max(39%, 14.6rem); }
+  .start:lang(en) { --wort: min(5.3vw, var(--hoch) * 0.09); }
+  .start__bild--m { left: calc(var(--mitte) - 0.4345 * 1.2734 * var(--p)); }
+  .start__bild--t { left: calc(100% - var(--mitte) - 0.464 * 1.227 * var(--p)); }
+  .start h1 { top: calc(var(--h) + var(--hoch) * 0.04); }
+  .start__satz { top: calc(var(--h) + var(--hoch) * 0.04 + var(--wort) * 1.2); width: calc(50% - var(--rand) - var(--und) * 0.5); font-size: var(--text-klein); }
+  .start__knopf { top: calc(var(--h) + var(--hoch) * 0.04 + var(--wort) * 1.2 + 0.25rem); }
+  .start__person { top: calc(var(--kopf) + 0.25rem); font-size: var(--text-klein); line-height: 1.35; }
+  .start__name { font-size: var(--text); }
+  .start__kontakt { gap: 0; margin-top: 0.15rem; }
+  .start__kontakt a { display: block; padding-block: 0.3rem; }
+  .js .start__kontakt a { opacity: 1; transform: none; }
+}
+@media (max-width: 52rem) and (min-aspect-ratio: 1301/1000) { .start__knopf { top: 84%; } }                       /* unter dem Schwung des „&“ */
+@media (max-width: 40rem) and (min-aspect-ratio: 1301/1000) { .start, .start:lang(en) { --hoch: max(100svh, 23rem); --p: calc(var(--hoch) * 0.5); --mitte: 42%; } }
 @media (prefers-reduced-motion: reduce) { .js .start__kontakt a { opacity: 1; transform: none; } }

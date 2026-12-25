@@ -1,5 +1,5 @@
 *, *::before, *::after { box-sizing: border-box; }
-html { overflow-x: clip; background: var(--weiss); -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+html { overflow-x: clip; background: var(--weiss); scrollbar-color: var(--schwarz) var(--weiss); -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
 body { margin: 0; overflow-x: clip; background: var(--grund); color: var(--tinte); font-family: var(--schrift); font-size: var(--text); font-weight: 420; line-height: 1.55; font-synthesis: none; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-feature-settings: "kern", "liga"; }
 h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
 ul, ol { list-style: none; }

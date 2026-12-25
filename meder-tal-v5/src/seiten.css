@@ -150,6 +150,8 @@
   .partner__bild { width: min(100%, 34rem); height: auto; min-height: 0; margin-top: var(--space-xl); }
   .gemeinsam { grid-template-columns: minmax(0, 1fr); }
   .gemeinsam > div, .gemeinsam > .schwarz { padding: var(--space-2xl) var(--rand); }
+  .gemeinsam > .weiss { --grund: var(--schwarz); --tinte: var(--weiss); }         /* untereinander tauschen sie die Farben, damit Schwarz und Weiß bis zum Fuß abwechseln */
+  .gemeinsam > .schwarz { --grund: var(--weiss); --tinte: var(--schwarz); }
 }
 
 /* ---------------------------------------------------------------- Kontakt: links anrufen, rechts schreiben */
@@ -187,6 +189,13 @@
   .kontakt__fest { position: static; }
   .kontakt__person { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-md); }
   .kontakt__person img { height: 8rem; }
+}
+/* ganz schmale Handys: Nummer und E-Mail bleiben in einer Zeile */
+@media (max-width: 22rem) {
+  .kontakt__person { grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--space-sm); }
+  .kontakt__person img { height: 7rem; }
+  .kontakt__person .tel { font-size: var(--text-lead); }
+  .kontakt__person a:not(.tel) { font-size: var(--text-klein); }
 }
 
 /* ---------------------------------------------------------------- Formular */

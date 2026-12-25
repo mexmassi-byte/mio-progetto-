@@ -89,8 +89,8 @@ function bauen(t) {
     <nav aria-label="${t.hauptmenue}"><ul class="menue__seiten">${seitenListe(seite)}</ul></nav>
     ${und()}
   </div>
+  <button class="menue__zu" type="button" data-zu>${t.zu}</button>
   <div class="menue__haelfte menue__haelfte--w weiss">
-    <button class="menue__zu" type="button" data-zu>${t.zu}</button>
     <div class="menue__kontakt">
 ${partner.map((p) => `      <div><h2>${p.name}</h2><p><a class="tel" href="${p.tel}">${p.telefon}</a><br><a href="mailto:${p.email}">${p.email}</a></p></div>`).join("\n")}
       <p><a href="${drueben(seite)}" hreflang="${andere.lang}" lang="${andere.lang}">${t.andere.name}</a></p>
