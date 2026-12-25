@@ -215,7 +215,7 @@ ${P.liste.map(([l, r, x]) => `    <li><p class="paar"><span class="paar__l"><spa
   const paarkopf = ({ h1: [l, r], satz, art = "", bild = "" }) => `<section class="paarkopf${art && ` paarkopf--${art}`}" aria-labelledby="titel">
   <div class="paarkopf__lage">${und()}</div>
   <div class="paarkopf__lage paarkopf__lage--s">${bild}${und()}</div>
-  <h1 id="titel"><span class="l">${l}</span> <span class="nur-vorlesen">&amp;</span> <span class="r auf-weiss">${r}</span></h1>
+  <h1 id="titel"><span class="l">${l}<span class="nur-vorlesen"> &amp;</span></span> <span class="r auf-weiss">${r}</span></h1>
   <p class="paarkopf__satz">${satz}</p>
 </section>`;
   const anfrage = (id) => `${f.kontakt}?thema=${id}#schreiben`;
@@ -269,7 +269,7 @@ ${G.gebiete.map((g) => `    <li class="gebiet"><div class="breite gebiet__innen"
   </div>`;
   seite("team", { titel: E.titel, beschreibung: E.beschreibung, main: `
 <section class="partner" aria-labelledby="titel">
-  <h1 id="titel"><span class="l">${M.name}</span> <span class="nur-vorlesen">&amp;</span> <span class="r auf-weiss">${T.name}</span></h1>
+  <h1 id="titel"><span class="l">${M.name}<span class="nur-vorlesen"> &amp;</span></span> <span class="r auf-weiss">${T.name}</span></h1>
   ${haelfte(M, "schwarz")}
   ${haelfte(T, "weiss")}
 </section>
@@ -284,7 +284,7 @@ ${G.gebiete.map((g) => `    <li class="gebiet"><div class="breite gebiet__innen"
   const thema = (id, name) => `<label><input type="radio" name="topic" value="${name}" data-thema="${id}"><span>${name}</span></label>`;
   seite("kontakt", { titel: C.titel, beschreibung: C.beschreibung, feder: true, main: `
 <section class="kontakt" aria-labelledby="titel">
-  <h1 id="titel"><span class="l">${C.h1[0]}</span> <span class="nur-vorlesen">&amp;</span> <span class="r auf-weiss">${C.h1[1]}</span></h1>
+  <h1 id="titel"><span class="l">${C.h1[0]}<span class="nur-vorlesen"> &amp;</span></span> <span class="r auf-weiss">${C.h1[1]}</span></h1>
   <div class="kontakt__haelfte schwarz" id="anrufen">
     <div class="kontakt__fest"><p class="kontakt__satz">${C.anrufenP}</p>
     <div class="kontakt__leute">
@@ -344,7 +344,7 @@ ${text}
   /* ---------------------------------------------------------------- 404, eine für beide Sprachen */
   if (t.fehlt) seite("fehlt", { titel: t.fehlt.titel, beschreibung: t.fehlt.beschreibung, main: `
 <section class="fehlt" aria-labelledby="titel">
-  <h1 id="titel"><span class="l">${t.fehlt.h1[0]}</span> <span class="nur-vorlesen">&amp;</span> <span class="r auf-weiss">${t.fehlt.h1[1]}</span></h1>
+  <h1 id="titel"><span class="l">${t.fehlt.h1[0]}<span class="nur-vorlesen"> &amp;</span></span> <span class="r auf-weiss">${t.fehlt.h1[1]}</span></h1>
   <div class="fehlt__haelfte schwarz">${und()}</div>
   <div class="fehlt__haelfte weiss">${und()}</div>
   <div class="fehlt__text"><p>${t.fehlt.satz}</p><p><a class="knopf fehlt__heim" href="${f.start}">${t.fehlt.heim}</a></p><p><a href="en/index.html" hreflang="en" lang="en">${t.fehlt.en}</a></p></div>

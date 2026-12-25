@@ -14,6 +14,7 @@
 .paare__weiter { padding: 0 var(--rand) var(--space-3xl); }
 .paare__stopp { position: absolute; left: var(--rand); bottom: var(--space-lg); z-index: 4; display: none; align-items: center; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--weiss); font-size: var(--text-klein); text-decoration: underline; text-underline-offset: 0.2em; }
 .js .paare__stopp { display: flex; }
+.paare__stopp:focus-visible { outline-color: currentColor; }                    /* auf dem Film weiß, auf Papier schwarz */
 
 /* in Bewegung: die Bühne bleibt stehen, solange der Abschnitt vorbeizieht */
 .paare[data-bewegt] { isolation: isolate; }
@@ -24,12 +25,13 @@
 .paare[data-bewegt] .paare__blende { display: block; position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; fill: var(--weiss); }
 .paare[data-bewegt] .paare__liste { position: absolute; inset: 0; z-index: 3; display: block; padding: 0; pointer-events: none; }
 .paare[data-bewegt] .paar { font-size: var(--w); line-height: 1.1; }
-.paare[data-bewegt] .paar__u { position: absolute; width: 1px; overflow: hidden; clip-path: inset(50%); }
+.paare[data-bewegt] .paar__u { position: absolute; top: var(--wy); left: 50%; width: 1px; overflow: hidden; clip-path: inset(50%); }
 .paare[data-bewegt] .paar__l, .paare[data-bewegt] .paar__r { position: absolute; top: var(--wy); overflow: clip; padding-block: 0.04em 0.14em; white-space: nowrap; }
+.paare[data-bewegt] [data-oben] > .paar > span, .paare[data-bewegt] [data-oben] > .paar__text { z-index: 1; }
 .paare[data-bewegt] .paar__l { right: calc(50% + var(--gl)); padding-left: 0.04em; }
 .paare[data-bewegt] .paar__r { left: calc(50% + var(--gr)); padding-right: 0.04em; }
 .paare[data-bewegt] .paar__l span, .paare[data-bewegt] .paar__r span { display: block; will-change: transform; }
-.paare[data-bewegt] .paar__text { position: absolute; left: var(--rand); bottom: 14.5svh; width: calc(50% - var(--und-b) * 0.5 - var(--rand) - 1.25rem); margin: 0; font-size: clamp(1.0625rem, 1.4vw, 1.375rem); }
+.paare[data-bewegt] .paar__text { position: absolute; left: var(--rand); bottom: 14.5svh; width: calc(50% - var(--und-b) * 0.5 - var(--rand) - 1.25rem); margin: 0; font-size: clamp(1.0625rem, 1.4vw, 1.5rem); }
 .paare[data-bewegt] .paare__weiter { position: absolute; left: var(--rand); bottom: 8.5svh; z-index: 4; padding: 0; opacity: 0; visibility: hidden; transition: opacity var(--mittel) linear, visibility 0s var(--mittel); }
 .paare[data-bewegt] .paare__weiter[data-da] { opacity: 1; visibility: visible; transition: opacity var(--mittel) linear; }
 .paare[data-bewegt] .paare__stopp { left: auto; right: var(--rand); bottom: auto; top: 5.25rem; }
@@ -51,9 +53,9 @@
 }
 
 /* ---------------------------------------------------------------- Festpreis */
-.preis .gross { max-width: 11em; font-size: clamp(2.375rem, 7.4vw, 7.25rem); }
+.preis .gross { max-width: 11em; font-size: var(--text-h1); }
 .preis__zeile { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl) var(--space-2xl); align-items: end; margin-top: var(--space-3xl); }
-.preis__gross { max-width: 15em; font-size: clamp(1.625rem, 3.1vw, 3rem); font-weight: 440; line-height: 1.12; letter-spacing: -0.03em; }
+.preis__gross { max-width: 15em; font-size: var(--text-gross); font-weight: 440; line-height: 1.12; letter-spacing: -0.03em; }
 .preis__klein { display: grid; justify-items: start; gap: var(--space-lg); }
 .preis__klein p { max-width: 27em; }
 @media (max-width: 56.24rem) { .preis__zeile { grid-template-columns: minmax(0, 1fr); margin-top: var(--space-2xl); } }
@@ -63,7 +65,7 @@
 .ort__foto { position: relative; display: block; overflow: clip; color: var(--weiss); }
 .ort__foto img { width: 100%; height: min(94svh, 62rem); object-fit: cover; object-position: 50% 38%; }
 .js .ort__foto[data-rand] { clip-path: inset(var(--m, 0px)); will-change: clip-path; }
-.ort__schild { position: absolute; right: var(--rand); bottom: var(--space-lg); padding: var(--space-sm) var(--space-md); background: var(--weiss); color: var(--schwarz); font-weight: 500; line-height: 1.2; white-space: nowrap; }
+.ort__schild { position: absolute; right: var(--rand); bottom: var(--space-lg); padding: var(--space-sm) var(--space-md); background: var(--weiss); color: var(--schwarz); font-size: var(--text-lead); font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) {
   .js .ort__schild[data-folgt] { right: auto; bottom: auto; left: 0; top: 0; opacity: 0; pointer-events: none; will-change: transform; transition: opacity var(--kurz) linear; }
   .js .ort__foto:hover .ort__schild[data-folgt] { opacity: 1; }

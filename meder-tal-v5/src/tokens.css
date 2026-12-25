@@ -18,8 +18,9 @@
   --text: clamp(1.0625rem, 1.04vw, 1.25rem);
   --text-lead: clamp(1.1875rem, 1.55vw, 1.5rem);
   --text-titel: clamp(1.375rem, 2.1vw, 2rem);
-  --text-h2: clamp(2.375rem, 6.1vw, 6rem);
-  --text-h1: clamp(2.625rem, 8.2vw, 8rem);
+  --text-gross: clamp(1.5rem, 2.5vw, 3rem);
+  --text-h2: clamp(2.375rem, 6vw, 6rem);
+  --text-h1: clamp(2.375rem, 7.4vw, 7.25rem);
 
   /* Abstände */
   --space-2xs: 0.25rem;

@@ -6,7 +6,7 @@
 .paarkopf { --hoch: clamp(34rem, 92svh, 60rem); --und: min(35vw, var(--hoch) * 0.674);
   --wort: min(6.7vw, var(--hoch) * 0.136, (50vw - var(--rand) - 2.5rem) / 6.42, (50vw - var(--rand) - var(--und) * 0.5 - var(--space-lg)) / 3.99);
   position: relative; height: var(--hoch); overflow: clip; background: var(--weiss); color: var(--schwarz); }
-.paarkopf__lage { position: absolute; inset: 0; }
+.paarkopf__lage { position: absolute; inset: 0; pointer-events: none; }
 .paarkopf__lage--s { background: var(--schwarz); color: var(--weiss); clip-path: inset(0 50% 0 0); }
 .paarkopf .und { top: 57%; width: var(--und); transform: translate(-50%, -50%); }
 .paarkopf h1 { color: var(--weiss); position: absolute; inset: 6.75rem var(--rand) var(--space-2xl); font-size: var(--wort); line-height: 1; white-space: nowrap; pointer-events: none; }
@@ -33,15 +33,14 @@
 .paarkopf__bild { position: absolute; left: 0; top: 0; width: 100%; height: 50%; object-fit: cover; object-position: 50% 14%; }
 
 @media (max-width: 56.24rem) {
-  .paarkopf, .paarkopf--quer { --und: min(54vw, 30svh); --wort: min(15.6vw, 9svh); height: auto; display: grid; grid-template-rows: minmax(17rem, 41svh) auto; }
-  .paarkopf__lage--s, .paarkopf--quer .paarkopf__lage--s { bottom: auto; height: max(17rem, 41svh); clip-path: none; overflow: clip; animation: none; }
-  .paarkopf .und, .paarkopf--quer .und { left: auto; right: var(--rand); top: max(17rem, 41svh); transform: translateY(-50%); }
-  .paarkopf h1 { display: contents; }
-  .paarkopf h1 .l, .paarkopf h1 .r, .paarkopf--quer h1 .l, .paarkopf--quer h1 .r { position: relative; inset: auto; z-index: 1; font-stretch: 100%; padding-inline: calc(var(--rand) - 0.04em); }
-  .paarkopf h1 .l { align-self: start; padding-top: var(--space-3xl); }
-  .paarkopf--quer h1 .l { align-self: end; padding-top: 0; padding-bottom: 0.2em; }
-  .paarkopf h1 .r, .paarkopf--quer h1 .r { padding-top: calc(var(--und) * 0.4613 + 0.2em); }
-  .paarkopf__satz, .paarkopf--quer .paarkopf__satz { position: relative; inset: auto; width: auto; padding: var(--space-lg) var(--rand) 0; color: var(--schwarz); }
+  .paarkopf, .paarkopf--quer { --und: min(54vw, 30svh); --wort: min(15.6vw, 9svh); --steg: max(17rem, 41svh); --titel: calc(var(--steg) + var(--und) * 0.4613 + var(--wort) * 1.2); height: auto; padding-top: calc(var(--titel) + var(--space-lg)); }
+  .paarkopf__lage--s, .paarkopf--quer .paarkopf__lage--s { bottom: auto; height: var(--steg); clip-path: none; overflow: clip; animation: none; }
+  .paarkopf .und, .paarkopf--quer .und { left: auto; right: var(--rand); top: var(--steg); transform: translateY(-50%); }
+  .paarkopf h1, .paarkopf--quer h1 { inset: 0 var(--rand) auto; height: var(--titel); }
+  .paarkopf h1 .l, .paarkopf h1 .r { left: -0.04em; right: auto; font-stretch: 100%; }
+  .paarkopf h1 .l { top: var(--space-3xl); }
+  .paarkopf--quer h1 .l { top: auto; bottom: calc(100% - var(--steg) + 0.2em); }
+  .paarkopf__satz, .paarkopf--quer .paarkopf__satz { position: relative; inset: auto; width: auto; padding: 0 var(--rand); color: var(--schwarz); }
   .paarkopf--quer .paarkopf__satz { padding-bottom: var(--space-2xl); }
   .paarkopf__bild { height: 100%; object-position: 84% 0; }
 }
@@ -57,7 +56,7 @@
 .bahn__stein { background: var(--weiss); color: var(--schwarz); }
 .bahn:nth-child(odd) .bahn__stein { background: var(--schwarz); color: var(--weiss); }
 .bahn__stein > div { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; min-height: clamp(10rem, 16.5vw, 17rem); padding-block: var(--space-lg); }
-.bahn h3 { font-size: clamp(3.25rem, 8.3vw, 8.25rem); font-weight: 480; line-height: 1; letter-spacing: -0.04em; }
+.bahn h3 { font-size: max(3.25rem, var(--text-h1)); font-weight: 480; line-height: 1; letter-spacing: -0.04em; }
 .bahn p { max-width: 27em; font-size: var(--text-lead); line-height: 1.4; }
 .js .bahn__stein[data-lose] { will-change: transform; }
 .lage-foto img { width: 100%; height: min(78svh, 50rem); object-fit: cover; object-position: 50% 34%; }
@@ -69,7 +68,7 @@
 
 /* große Aussage links, das Kleine rechts */
 .aussage { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl) var(--space-2xl); align-items: end; margin-top: var(--space-2xl); }
-.aussage__gross { max-width: 17em; font-size: clamp(1.625rem, 3.1vw, 3rem); font-weight: 440; line-height: 1.12; letter-spacing: -0.03em; }
+.aussage__gross { max-width: 17em; font-size: var(--text-gross); font-weight: 440; line-height: 1.12; letter-spacing: -0.03em; }
 .aussage__klein { display: grid; justify-items: start; gap: var(--space-lg); }
 .aussage__klein p { max-width: 27em; }
 @media (max-width: 56.24rem) { .aussage { grid-template-columns: minmax(0, 1fr); margin-top: var(--space-xl); } }
@@ -96,7 +95,7 @@
 .bekommst { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: start; }
 .bekommst h2 { position: sticky; top: 7rem; }
 .bekommst__liste { display: grid; gap: var(--space-3xl); padding-top: 0.6rem; }
-.bekommst__liste h3 { font-size: clamp(1.625rem, 2.6vw, 2.5rem); }
+.bekommst__liste h3 { font-size: var(--text-gross); }
 .bekommst__liste p { max-width: 25em; margin-top: var(--space-md); font-size: var(--text-lead); line-height: 1.4; }
 @media (max-width: 56.24rem) {
   .bekommst { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
@@ -107,7 +106,7 @@
 /* ---------------------------------------------------------------- Team
    Zwei Hälften, die sich wie zwei Druckplatten gegeneinander verschieben, bis das „&“ zwischen den Namen passt. */
 .partner { --name: min(5.3vw, 9.4svh, (50vw - var(--rand) - 2rem) / 8.16); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: clip; background: var(--weiss); }
-.partner h1 { color: var(--weiss); position: absolute; left: var(--rand); right: var(--rand); top: calc(8.4rem - 0.36em); z-index: 2; height: 1em; font-size: var(--name); line-height: 1; white-space: nowrap; pointer-events: none; }
+.partner h1 { color: var(--weiss); position: absolute; left: var(--rand); right: var(--rand); top: calc(8.4rem - 0.36em); z-index: 2; height: 1em; font-size: var(--name); line-height: 1; white-space: nowrap; }
 .partner h1 .l, .partner h1 .r { position: absolute; top: 0; }
 .partner h1 .l { left: -0.06em; }
 .partner h1 .r { right: 0; }
@@ -135,10 +134,11 @@
 .gemeinsam p { max-width: 27em; font-size: var(--text-lead); line-height: 1.4; }
 @media (max-width: 56.24rem) {
   .partner { --name: min(11.4vw, 3.5rem); grid-template-columns: minmax(0, 1fr); }
-  .partner h1 { display: contents; }
-  .partner h1 .l, .partner h1 .r { position: relative; inset: auto; grid-column: 1; z-index: 2; padding-inline: calc(var(--rand) - 0.05em); }
-  .partner h1 .l { grid-row: 1; padding-top: var(--space-3xl); }
-  .partner h1 .r { grid-row: 2; padding-top: calc(27vw * 0.4613 + var(--space-lg)); text-align: left; }
+  /* der Kasten des Titels ist so hoch wie die schwarze Hälfte: 100 % ist die Grenze, darunter steht der zweite Name */
+  .partner h1 { position: relative; inset: auto; grid-row: 1; grid-column: 1; height: auto; pointer-events: none; }
+  .partner h1 .l, .partner h1 .r { left: calc(var(--rand) - 0.05em); right: auto; }
+  .partner h1 .l { top: var(--space-3xl); }
+  .partner h1 .r { top: calc(100% + 27vw * 0.4613 + var(--space-lg)); }
   .partner__haelfte { min-height: 0; grid-column: 1; animation: none; }
   .partner__haelfte.schwarz { grid-row: 1; padding-top: calc(var(--space-3xl) + var(--name) + var(--space-md)); }
   .partner__haelfte.weiss { grid-row: 2; padding-top: calc(27vw * 0.4613 + var(--space-lg) + var(--name) + var(--space-md)); }
@@ -154,7 +154,7 @@
 
 /* ---------------------------------------------------------------- Kontakt: links anrufen, rechts schreiben */
 .kontakt { --oben: 7.25rem; --wort: min(6.1vw, 6.5rem); --neben: calc(12.5vw * 0.5 + var(--space-lg)); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: clip; }
-.kontakt h1 { color: var(--weiss); position: absolute; left: var(--rand); right: var(--rand); top: var(--oben); z-index: 2; height: 1em; font-size: var(--wort); line-height: 1; white-space: nowrap; pointer-events: none; }
+.kontakt h1 { color: var(--weiss); position: absolute; left: var(--rand); right: var(--rand); top: var(--oben); z-index: 2; height: 1em; font-size: var(--wort); line-height: 1; white-space: nowrap; }
 .kontakt h1 .l, .kontakt h1 .r { position: absolute; top: 0; }
 .kontakt h1 .l { left: -0.03em; }
 .kontakt h1 .r { left: calc(50% + var(--neben)); }
@@ -169,15 +169,15 @@
 .kontakt__person { display: grid; grid-template-columns: clamp(9rem, 14.5vw, 14rem) minmax(0, 1fr); gap: var(--space-lg); align-items: end; }
 .kontakt__person img { width: 100%; height: clamp(10.5rem, 16.5vw, 16rem); background: var(--weiss); object-fit: cover; object-position: 50% 100%; }
 .kontakt__person h2 { font-size: var(--text); font-weight: 500; letter-spacing: -0.01em; line-height: 1.4; }
-.kontakt__person .tel { display: block; width: fit-content; font-size: clamp(1.5rem, 2.35vw, 2.375rem); font-weight: 480; letter-spacing: -0.03em; line-height: 1.3; text-decoration: none; }
+.kontakt__person .tel { display: block; width: fit-content; font-size: var(--text-gross); font-weight: 480; letter-spacing: -0.03em; line-height: 1.3; text-decoration: none; }
 .kontakt__person .tel:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .kontakt__person a:not(.tel) { display: block; width: fit-content; }
 @media (max-width: 56.24rem) {
   .kontakt { --wort: min(15vw, 5rem); grid-template-columns: minmax(0, 1fr); }
-  .kontakt h1 { display: contents; }
-  .kontakt h1 .l, .kontakt h1 .r { position: relative; inset: auto; z-index: 2; grid-column: 1; padding-inline: calc(var(--rand) - 0.03em); }
-  .kontakt h1 .l { grid-row: 1; padding-top: var(--space-3xl); }
-  .kontakt h1 .r { grid-row: 2; padding-top: calc(30vw * 0.4613 + var(--space-md)); }
+  .kontakt h1 { position: relative; inset: auto; grid-row: 1; grid-column: 1; height: auto; pointer-events: none; }                /* 100 % ist die Grenze zwischen Schwarz und Weiß */
+  .kontakt h1 .l, .kontakt h1 .r { left: calc(var(--rand) - 0.03em); }
+  .kontakt h1 .l { top: var(--space-3xl); }
+  .kontakt h1 .r { top: calc(100% + 30vw * 0.4613 + var(--space-md)); }
   .kontakt__haelfte { grid-column: 1; }
   .kontakt__haelfte.schwarz { grid-row: 1; padding: calc(var(--space-3xl) + var(--wort) + var(--space-md)) var(--rand) calc(30vw * 0.4613 + var(--space-lg)); }
   .kontakt__haelfte.weiss { grid-row: 2; padding: calc(30vw * 0.4613 + var(--space-md) + var(--wort) + var(--space-md)) var(--rand) var(--space-2xl); }
@@ -253,7 +253,7 @@
 /* ---------------------------------------------------------------- 404: zwei Hälften, die nicht zueinander passen
    Erst wenn der Knopf zur Startseite berührt wird, rasten sie ein. */
 .fehlt { --und: min(35vw, 62svh); --wort: min(6.7vw, 12.5svh); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: max(100svh, 38rem); overflow: clip; }
-.fehlt__haelfte { position: relative; overflow: clip; }
+.fehlt__haelfte { position: relative; overflow: clip; pointer-events: none; }
 .fehlt .und { top: 50%; width: var(--und); transform: translate(-50%, -50%) translateY(calc(var(--v) * 1%)); transition: transform 0.6s var(--raus); }
 .fehlt__haelfte.schwarz .und { --v: -11; left: 100%; }
 .fehlt__haelfte.weiss .und { --v: 11; left: 0; }
@@ -273,3 +273,6 @@
   .fehlt h1 .r { right: auto; left: -0.05em; top: calc(42% + var(--und) * 0.4613 + 1rem); bottom: auto; }
   .fehlt__text { --tinte: var(--schwarz); --grund: var(--weiss); width: auto; right: var(--rand); bottom: var(--space-lg); gap: var(--space-md); color: var(--schwarz); }
 }
+
+/* der Kasten des Titels liegt über beiden Hälften und lässt Klicks durch; nur die Wörter selbst lassen sich markieren und kopieren */
+:is(.paarkopf, .partner, .kontakt, .fehlt) h1 > span { pointer-events: auto; }

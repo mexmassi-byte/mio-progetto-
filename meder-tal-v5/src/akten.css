@@ -11,22 +11,21 @@
 .js .akte { --f: var(--weiss); --t: var(--schwarz); display: block; padding: 0; border: 0; color: var(--t); }
 .js .akte:nth-child(odd) { --f: var(--schwarz); --t: var(--weiss); }
 .js .akte h3 { position: absolute; left: 0; top: 0; width: var(--s); height: var(--h); font-weight: 480; }
-.js .akte h3 button { position: relative; width: 100%; height: 100%; border: 1.5px solid var(--schwarz); background: var(--f); color: var(--t); font-size: clamp(2rem, 3vw, 2.875rem); font-stretch: 90%; line-height: 1; letter-spacing: -0.03em; }
+.js .akte h3 button { position: relative; width: 100%; height: 100%; border: 1.5px solid var(--schwarz); background: var(--f); color: var(--t); font-size: var(--text-gross); font-stretch: 90%; line-height: 1; letter-spacing: -0.03em; }
 .js .akte h3 button:focus-visible { outline-color: var(--t); outline-offset: -8px; }
 .akte__name { display: block; }
 .js .akte__name { position: absolute; left: 50%; bottom: 6.5rem; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); white-space: nowrap; }
 .js .akte h3 button::after { content: ""; position: absolute; left: 50%; bottom: 1.75rem; width: 2.75rem; height: 2.75rem; border: 3px solid var(--t); border-radius: 50%; transform: translateX(-50%); }
 .js .akte__deckel { position: absolute; left: 0; top: 0; width: var(--p, 40rem); height: var(--h); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: clamp(var(--space-lg), 2.6vw, 2.75rem); border: 1.5px solid var(--schwarz); border-left-color: var(--t); background: var(--f); color: var(--t); --tinte: var(--t); --grund: var(--f); backface-visibility: hidden; }
-.js .akte__deckel p { max-width: 15.5em; margin: 0; font-size: clamp(1.75rem, 2.75vw, 2.625rem); font-weight: 420; font-stretch: 100%; line-height: 1.14; letter-spacing: -0.03em; }
+.js .akte__deckel p { max-width: 15.5em; margin: 0; font-size: var(--text-gross); font-weight: 420; font-stretch: 100%; line-height: 1.14; letter-spacing: -0.03em; }
 .js .akte h3, .js .akte__deckel { will-change: transform; }
 .akte__deckel[data-leer] > * { visibility: hidden; }                              /* die gefaltete Reihe am Anfang zeigt leere Deckel statt gequetschter Schrift */
 
 @media (max-width: 56.24rem) {
   .js .akten { --s: 4.25rem; --h: 19.5rem; height: calc(6 * var(--s) + var(--h)); }
   .js .akte h3 { width: 100%; height: var(--s); }
-  .js .akte h3 button { font-size: 1.625rem; font-stretch: 100%; text-align: left; }
+  .js .akte h3 button { font-size: var(--text-gross); font-stretch: 100%; text-align: left; }
   .js .akte__name { left: var(--space-md); right: 4.5rem; bottom: auto; top: 50%; writing-mode: horizontal-tb; transform: translateY(-50%); }
   .js .akte h3 button::after { left: auto; right: var(--space-md); bottom: 50%; width: 2rem; height: 2rem; border-width: 2.5px; transform: translateY(50%); }
   .js .akte__deckel { width: 100%; height: var(--h); padding: var(--space-lg) var(--space-md) var(--space-md); border-left-color: var(--schwarz); border-top-color: var(--t); }
-  .js .akte__deckel p { font-size: clamp(1.375rem, 6vw, 1.75rem); }
 }

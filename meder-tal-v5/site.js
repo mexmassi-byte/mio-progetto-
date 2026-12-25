@@ -16,6 +16,7 @@
     if (still) { this.x = ziel; this.v = 0; this.zeige(ziel); return; }
     if (!this.id) { this.zeit = 0; this.id = requestAnimationFrame(this.lauf); }
   };
+  Feder.prototype.sofort = function (ziel) { cancelAnimationFrame(this.id); this.id = 0; this.x = this.ziel = ziel; this.v = 0; this.zeige(ziel); };
   Feder.prototype.lauf = function (jetzt) {
     var dt = this.zeit ? Math.min(0.05, (jetzt - this.zeit) / 1000) : 1 / 60, n = Math.max(1, Math.round(dt * 240)), h = dt / n;
     this.zeit = jetzt;
@@ -268,9 +269,10 @@
     var tore;
     paare.forEach(function (li, i) {
       var l = $('.paar__l span', li), r = $('.paar__r span', li), t = $('.paar__text', li);
-      li._f = new Feder(92, 18.5, function (x) {
-        l.style.transform = 'translateY(' + (-x * 118).toFixed(2) + '%)'; r.style.transform = 'translateY(' + (x * 118).toFixed(2) + '%)';
-        t.style.opacity = klemm(1 - Math.abs(x) * 1.7, 0, 1).toFixed(3); t.style.visibility = Math.abs(x) > 0.6 ? 'hidden' : 'visible';
+      li._f = new Feder(130, 22, function (x) {
+        var weg = Math.abs(x) > 0.86;                                             // ganz hinter der Kante: unsichtbar an ihrem Platz, Vorleseprogramme und die Seitensuche finden sie weiter
+        l.style.opacity = r.style.opacity = weg ? '0' : ''; l.style.transform = weg ? '' : 'translateY(' + (-x * 118).toFixed(2) + '%)'; r.style.transform = weg ? '' : 'translateY(' + (x * 118).toFixed(2) + '%)';
+        t.style.opacity = klemm(1 - Math.abs(x) * 1.7, 0, 1).toFixed(3); li.toggleAttribute('data-oben', Math.abs(x) < 0.5);   // das sichtbare Paar liegt oben, damit man es markieren kann
       }, -1);
       li._f.zeige(-1);
     });
@@ -287,7 +289,7 @@
       var rand = parseFloat(getComputedStyle(weiter).left) || 20, platz = hoch ? W - 2 * rand : W / 2 - g * 0.24 - rand;   // die längsten Wörter passen immer
       el.style.setProperty('--w', '100px');
       var weit = Math.max.apply(null, $$('.paar__l, .paar__r', el).map(function (x) { return x.offsetWidth; }));
-      var wort = Math.min(hoch ? Math.min(W * 0.2, H * 0.1) : Math.min(W * 0.083, H * 0.15), platz / weit * 100);
+      var wort = Math.min(hoch ? Math.min(W * 0.2, H * 0.1) : Math.min(W * 0.074, H * 0.15), platz / weit * 100);
       el.style.setProperty('--w', wort + 'px'); el.style.setProperty('--und-b', g + 'px');
       el.style.setProperty('--wy', (hoch ? my - g * 0.4613 - wort * 1.35 : my - g * 0.4613 + g * 0.9225 * 0.19) + 'px');
       el.style.setProperty('--wy2', (my + g * 0.4613 + wort * 0.15) + 'px');
@@ -297,9 +299,9 @@
     };
     var plane = function () { if (!fenster) fenster = requestAnimationFrame(male); };
     var zug = new Feder(150, 24, function () { plane(); }); zug.genau = 0.0004;
-    function male() {
+    function male(sofort) {
       fenster = 0;
-      var q = zug.x, t = klemm((q - tore.a) / (tore.b - tore.a), 0, 1), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      var q = zug.x, wie = sofort === true ? 'sofort' : 'nach', t = klemm((q - tore.a) / (tore.b - tore.a), 0, 1), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
       var s = s0 * Math.pow(s1 / s0, e), Tx = F[0] - s * X[0], Ty = F[1] - s * X[1];
       blende.setAttribute('transform', 'translate(' + Tx.toFixed(2) + ' ' + Ty.toFixed(2) + ') scale(' + s.toFixed(5) + ')');
       var k = e, fh = fw * 9 / 16;                                                // der Film rückt nur so weit nach, wie das Papier seine Kanten schon verdeckt
@@ -309,9 +311,12 @@
       film.style.transform = 'translate(' + (x0 + (x1 - x0) * k).toFixed(2) + 'px,' + (y0 + (y1 - y0) * k).toFixed(2) + 'px) scale(' + (1 + (z1 - 1) * k).toFixed(4) + ')';
       stopp.toggleAttribute('data-hell', e > 0.42); kopf.toggleAttribute('data-misch', e > 0.002);
       var n = q < tore.p[0] ? -1 : q < tore.p[1] ? 0 : q < tore.p[2] ? 1 : 2;
-      if (n !== akt) { akt = n; paare.forEach(function (li, i) { li._f.nach(i < n ? 1 : i > n ? -1 : 0); }); weiter.toggleAttribute('data-da', n === 2); }
+      if (n !== akt) { akt = n; paare.forEach(function (li, i) { li._f[wie](i < n ? 1 : i > n ? -1 : 0); }); weiter.toggleAttribute('data-da', n === 2); }
     }
-    var rollen = function () { zug.nach(klemm(-bahn.getBoundingClientRect().top / H, -0.2, 6)); };
+    var rollen = function () {
+      var r = bahn.getBoundingClientRect(), z = klemm(-r.top / H, -0.2, 6);
+      if (r.bottom >= 0 && r.top <= H) zug.nach(z); else if (zug.ziel !== z) { zug.sofort(z); male(true); }   // außer Sicht: gleich an die richtige Stelle
+    };
     mess(); zug.x = zug.ziel = klemm(-bahn.getBoundingClientRect().top / H, -0.2, 6); male();
     new ResizeObserver(mess).observe(b); addEventListener('scroll', rollen, { passive: true });
   })();
@@ -375,7 +380,7 @@
     function male() {
       lagen.forEach(function (l, i) {
         var p = klemm((zug.x + H - l.oben) / (H * 0.52), 0, 1), x = Math.pow(1 - p, 2.4) * (i % 2 ? 1 : -1) * W * 0.62;
-        l.s.style.transform = Math.abs(x) < 0.3 ? '' : 'translateX(' + x.toFixed(1) + 'px)';
+        l.s.style.transform = Math.abs(x) < 0.3 || l.oben < H || l.oben >= scrollY + H ? '' : 'translateX(' + x.toFixed(1) + 'px)';   // was beim Laden schon zu sehen ist, liegt fest; unterhalb des Bildschirms liegt auch schon alles richtig (Suche, Sprungmarken, Ausdruck)
       });
     }
     var mess = function () { W = el.clientWidth; H = innerHeight; lagen.forEach(function (l) { l.oben = l.b.getBoundingClientRect().top + scrollY; }); male(); };
