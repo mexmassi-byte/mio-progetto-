@@ -80,7 +80,7 @@ export const L = {
       weg: [
         ["Studium", "Frankfurt am Main und Mailand."],
         ["Promotion", "Berkeley und Oxford, zu Themen der Corporate Governance und Unternehmensfinanzierung."],
-        ["Großkanzlei", "Über fünf Jahre in internationalen Großkanzleien, während der Ausbildung und als Berufseinsteiger."],
+        ["Großkanzlei", "Fünf Jahre in internationalen Großkanzleien, während der Ausbildung und als Berufseinsteiger."],
         ["Startup", "2012 gründen wir ein B2B-Software-Startup. Als Geschäftsführer verantworten wir alle strategischen, kommerziellen und juristischen Themen."],
         ["Verkauf", "Nach Skalierung und Internationalisierung geht das Unternehmen an einen US-amerikanischen Wettbewerber."],
         ["Kanzlei", "Heute beraten wir Unternehmer, von der Gründung bis zum Exit."],
@@ -217,8 +217,8 @@ export const L = {
         ["Studies", "Law in Frankfurt am Main and Milan."],
         ["Doctorate", "Berkeley and Oxford, on corporate governance and corporate finance."],
         ["Big law", "Five years at major international law firms, during our legal training and as young professionals."],
-        ["Startup", "In 2012 we found a B2B software startup. As managing directors we are responsible for all strategic, commercial and legal issues."],
-        ["Sale", "After scaling and internationalisation, the company goes to a US competitor."],
+        ["Startup", "In 2012 we founded a B2B software startup. As managing directors we were responsible for all strategic, commercial and legal issues."],
+        ["Sale", "After scaling and internationalisation, the company went to a US competitor."],
         ["Law firm", "Today we advise entrepreneurs, from formation to exit."],
       ],
       statement: "We are entrepreneurs and can put ourselves in our clients’ shoes.",
@@ -257,7 +257,7 @@ export const L = {
       h1: ["Call", "Write"], anrufenP: "You can reach both partners directly.", schreibenP: "Two sentences are enough.",
       form: {
         thema: "What is it about?", anderes: "Something else",
-        name: "Name", email: "Email", nachricht: "Message", hinweis: "Optional. Please no confidential details yet.",
+        name: "Name", email: "Email", nachricht: "Message", hinweis: "Optional. No confidential details yet, please.",
         senden: "Send request", sendet: "Sending",
         notiz: (f) => `We use your details only to reply to you. More in our <a href="${f.datenschutz}">privacy statement</a>.`,
         fehlerName: "Please enter your name.", fehlerEmail: "Please enter a valid email address.",
