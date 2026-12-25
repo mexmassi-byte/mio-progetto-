@@ -100,4 +100,334 @@
       p.addEventListener('focusout', function (e) { if (!p.contains(e.relatedTarget)) nah(''); });
     });
   })();
+
+  /* ---------------------------------------------------------------- Kopf: geht beim Hinunterscrollen weg, kommt beim Hochscrollen zurück */
+  (function () {
+    var k = $('[data-kopf]'); if (!k) return;
+    var y0 = scrollY;
+    addEventListener('scroll', function () {
+      var y = scrollY; if (Math.abs(y - y0) < 6) return;
+      k.toggleAttribute('data-weg', y > y0 && y > 140); y0 = y;
+    }, { passive: true });
+  })();
+
+  /* ---------------------------------------------------------------- Menü: zwei Hälften schließen sich in der Mitte */
+  (function () {
+    var knopf = $('[data-menue]'), d = $('#menue'); if (!knopf || !d || !d.showModal) return;
+    var warten = 0;
+    knopf.setAttribute('role', 'button'); knopf.setAttribute('aria-haspopup', 'dialog'); knopf.setAttribute('aria-expanded', 'false');
+    var auf = function (e) {
+      e.preventDefault(); clearTimeout(warten);
+      d.toggleAttribute('data-sofort', still || e.detail === 0);                 // mit der Tastatur: sofort, ohne Weg
+      if (!d.open) { d.showModal(); doc.body.style.paddingRight = innerWidth - root.clientWidth + 'px'; root.style.overflow = 'hidden'; }
+      d.getBoundingClientRect(); d.setAttribute('data-offen', ''); knopf.setAttribute('aria-expanded', 'true');
+    };
+    var zu = function (sofort) {
+      d.toggleAttribute('data-sofort', still || sofort); d.removeAttribute('data-offen'); knopf.setAttribute('aria-expanded', 'false');
+      clearTimeout(warten); warten = setTimeout(function () { d.close(); root.style.overflow = doc.body.style.paddingRight = ''; }, still || sofort ? 0 : 500);
+    };
+    knopf.addEventListener('click', auf);
+    knopf.addEventListener('keydown', function (e) { if (e.key === ' ') auf(e); });
+    $('[data-zu]', d).addEventListener('click', function (e) { zu(e.detail === 0); });
+    d.addEventListener('cancel', function (e) { e.preventDefault(); zu(true); });
+    addEventListener('pageshow', function (e) { if (e.persisted && d.open) zu(true); });
+  })();
+
+  /* ---------------------------------------------------------------- Hauptknopf: teilt sich in „Anrufen“ und „Schreiben“ */
+  $$('[data-split]').forEach(function (el) {
+    var wort = $('.split__wort', el);
+    el.setAttribute('role', 'group'); el.setAttribute('aria-label', wort.textContent.trim());
+    wort.tabIndex = -1; wort.setAttribute('aria-hidden', 'true');
+    wort.addEventListener('click', function (e) {
+      if (maus && e.pointerType !== 'touch') return;                             // Maus: schneller Klick führt direkt zum Kontakt
+      e.preventDefault(); el.setAttribute('data-offen', '');
+    });
+    doc.addEventListener('pointerdown', function (e) { if (!el.contains(e.target)) el.removeAttribute('data-offen'); });
+  });
+
+  /* ---------------------------------------------------------------- Überschriften: Buchstaben gehen von schmal auf breit auf */
+  (function () {
+    var alle = $$('[data-breit]'); if (still || !alle.length || !('IntersectionObserver' in window)) return;
+    var offen = [];
+    var zerlegen = function (h) {
+      var text = h.textContent, n = 0;
+      h.textContent = '';
+      var worte = text.split(' ').map(function (w, i) {
+        if (i) h.append(' ');
+        var el = doc.createElement('span'); el.style.display = 'inline-block'; el.textContent = w; h.append(el); return el;
+      });
+      var zeilen = [], oben = null;                                              // Zeilen im breiten Zustand messen und festhalten
+      worte.forEach(function (w) { if (oben === null || Math.abs(w.offsetTop - oben) > 4) { zeilen.push([]); oben = w.offsetTop; } zeilen[zeilen.length - 1].push(w.textContent); });
+      h.textContent = ''; h.setAttribute('aria-label', text);
+      zeilen.forEach(function (z) {
+        var el = doc.createElement('span'); el.className = 'zeile'; el.setAttribute('aria-hidden', 'true');
+        Array.from(z.join(' ')).forEach(function (c) {
+          if (c === ' ') { el.append(' '); return; }
+          var b = doc.createElement('span'); b.className = 'buchstabe'; b.textContent = c; b.style.setProperty('--i', n++); el.append(b);
+        });
+        h.append(el);
+      });
+      h._text = text; h._n = n;
+    };
+    var fertig = function (h) { h.textContent = h._text; h.removeAttribute('aria-label'); h.classList.remove('auf'); offen.splice(offen.indexOf(h), 1); };
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target); e.target.classList.add('auf');
+        setTimeout(fertig, 1080 + e.target._n * 14, e.target);
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    doc.fonts.ready.then(function () { alle.forEach(function (h) { zerlegen(h); offen.push(h); io.observe(h); }); });
+    var breite = innerWidth;
+    addEventListener('resize', function () {
+      if (innerWidth === breite) return; breite = innerWidth;
+      offen.forEach(function (h) { if (h.classList.contains('auf')) return; h.textContent = h._text; zerlegen(h); });
+    });
+  })();
+
+  /* ---------------------------------------------------------------- Sechs Akten
+     Jede Akte ist ein Rücken und ein Deckel. Der Deckel füllt immer genau die Lücke bis zum nächsten Rücken, wie bei einem
+     Paravent: Was eine Akte aufgeht, gehen die anderen zu. Zuerst steht die Reihe gefaltet da, dann öffnet sich die erste. */
+  (function () {
+    var el = $('[data-akten]'); if (!el) return;
+    var akten = $$('.akte', el).map(function (li) { return { li: li, r: $('h3', li), d: $('.akte__deckel', li), k: $('button', li), x: 1, v: 0, ziel: 1 }; });
+    var offen = 0, nah = -1, wach = still, id = 0, zeit = 0, quer = true, L = 0, s = 0, p = 0, D = 1700, breit = matchMedia('(min-width: 56.25rem)');
+    var ziele = function () {
+      akten.forEach(function (a, i) { a.ziel = !wach ? 1 : i === offen ? 1 : i === nah ? 0.2 : 0; });
+      if (still) { akten.forEach(function (a) { a.x = a.ziel; }); male(); } else if (!id) { zeit = 0; id = requestAnimationFrame(lauf); }
+    };
+    function male() {
+      var summe = akten.reduce(function (n, a) { return n + Math.max(0, a.x); }, 0) || 1, frei = L, x = 0;
+      akten.forEach(function (a) {
+        a.teil = Math.max(0, a.x) / summe; a.phi = 0.56 * Math.sin(Math.PI * a.teil);                  // die Akte dreht sich, solange sie halb offen ist
+        a.b = s * Math.cos(a.phi) * D / (D + s * Math.sin(a.phi)); frei -= a.b;
+      });
+      akten.forEach(function (a) {
+        var luecke = frei * a.teil, u = klemm(luecke / p, 0, 1), k = p / D;
+        var th = Math.acos(Math.min(1, u / Math.sqrt(1 + u * u * k * k))) - Math.atan(u * k);
+        var r1 = (x + a.b - s).toFixed(2), r2 = (x + a.b).toFixed(2);
+        a.r.style.transform = (quer ? 'translateX(' : 'translateY(') + r1 + 'px) perspective(' + D + 'px) ' + (quer ? 'rotateY(' + -a.phi : 'rotateX(' + a.phi) + 'rad)';
+        a.d.style.transform = (quer ? 'translateX(' : 'translateY(') + r2 + 'px) perspective(' + D + 'px) ' + (quer ? 'rotateY(' + th : 'rotateX(' + -th) + 'rad)';
+        a.d.style.visibility = u < 0.012 ? 'hidden' : 'visible';
+        x += a.b + luecke;
+      });
+    }
+    function lauf(jetzt) {
+      var dt = zeit ? Math.min(0.05, (jetzt - zeit) / 1000) : 1 / 60, n = Math.max(1, Math.round(dt * 240)), h = dt / n, ruhig = true; zeit = jetzt;
+      akten.forEach(function (a) {
+        for (var i = 0; i < n; i++) { a.v += (78 * (a.ziel - a.x) - 17 * a.v) * h; a.x += a.v * h; }
+        if (Math.abs(a.ziel - a.x) > 0.0006 || Math.abs(a.v) > 0.004) ruhig = false; else { a.x = a.ziel; a.v = 0; }
+      });
+      male(); id = ruhig ? 0 : requestAnimationFrame(lauf);
+    }
+    var mess = function () {
+      quer = breit.matches;
+      akten.forEach(function (a) { a.r.style.transform = a.d.style.transform = 'none'; });
+      s = quer ? akten[0].r.offsetWidth : akten[0].r.offsetHeight; L = quer ? el.clientWidth : el.clientHeight; p = L - akten.length * s;
+      el.style.setProperty('--p', p + 'px'); origin(); male();
+    };
+    var origin = function () {
+      akten.forEach(function (a) { a.r.style.transformOrigin = quer ? '100% 50%' : '50% 100%'; a.d.style.transformOrigin = quer ? '0 50%' : '50% 0'; });
+    };
+    var stand = function () {
+      akten.forEach(function (a, i) { a.k.setAttribute('aria-expanded', String(i === offen)); a.d.setAttribute('aria-hidden', String(i !== offen)); $('a', a.d).tabIndex = i === offen ? 0 : -1; });
+    };
+    akten.forEach(function (a, i) {
+      a.k.addEventListener('click', function () { wach = true; offen = i; stand(); ziele(); });
+      a.k.addEventListener('focus', function () { if (a.k.matches(':focus-visible')) { nah = i; ziele(); } });
+      a.k.addEventListener('blur', function () { if (nah === i) { nah = -1; ziele(); } });
+      if (maus) a.li.addEventListener('pointerenter', function () { nah = i; if (wach) ziele(); });
+      a.d.addEventListener('click', function (e) { if (offen !== i) { e.preventDefault(); a.k.click(); } });   // auch der gedrehte Deckel öffnet die Akte
+    });
+    if (maus) el.addEventListener('pointerleave', function () { nah = -1; if (wach) ziele(); });
+    stand(); mess(); new ResizeObserver(mess).observe(el);
+    if (!still) new IntersectionObserver(function (es, io) {
+      if (!es[0].isIntersecting) return; io.disconnect(); setTimeout(function () { if (!wach) { wach = true; ziele(); } }, 260);
+    }, { threshold: 0.45 }).observe(el);
+  })();
+
+  /* ---------------------------------------------------------------- Der Film im „&“ */
+  (function () {
+    var el = $('[data-paare]'); if (!el) return;
+    var bahn = $('.paare__bahn', el), b = $('.paare__buehne', el), film = $('video', el), blende = $('.paare__blende path', el);
+    var stopp = $('[data-stopp]', el), kopf = $('.paare__kopf', el), weiter = $('.paare__weiter', el), paare = $$('.paare__liste > li', el), schmal = matchMedia('(max-width: 56.24rem)');
+    var halt = still;                                                            // von Hand angehalten
+    var zeigStopp = function () { stopp.textContent = halt ? stopp.dataset.start : stopp.dataset.halt; };
+    var spiel = function (sicht) { if (!halt && sicht) { var w = film.play(); if (w) w.catch(function () {}); } else film.pause(); };
+    var sichtbar = false;
+    stopp.addEventListener('click', function () { halt = !halt; zeigStopp(); spiel(true); });
+    zeigStopp(); if (still) { film.removeAttribute('autoplay'); film.pause(); }
+    new IntersectionObserver(function (es) { sichtbar = es[0].isIntersecting; spiel(sichtbar); }).observe(b);
+    if (still) return;
+
+    el.setAttribute('data-bewegt', '');
+    var W, H, s0, s1, F, X, g, my, fw, x0, y0, x1, y1, z1, hoch, A = [375, 460], fenster = 0, akt = -2;
+    var tore;
+    paare.forEach(function (li, i) {
+      var l = $('.paar__l span', li), r = $('.paar__r span', li), t = $('.paar__text', li);
+      li._f = new Feder(92, 18.5, function (x) {
+        l.style.transform = 'translateY(' + (-x * 118).toFixed(2) + '%)'; r.style.transform = 'translateY(' + (x * 118).toFixed(2) + '%)';
+        t.style.opacity = klemm(1 - Math.abs(x) * 1.7, 0, 1).toFixed(3); t.style.visibility = Math.abs(x) > 0.6 ? 'hidden' : 'visible';
+      }, -1);
+      li._f.zeige(-1);
+    });
+    var mess = function () {
+      W = b.clientWidth; H = b.clientHeight; hoch = schmal.matches;
+      g = hoch ? Math.min(W * 0.9, H * 0.5) : Math.min(W * 0.53, H * 0.81 * 800 / 738);                 // Breite des „&“ am Ende
+      my = hoch ? H * 0.44 : H * 0.53; s1 = g / 800; s0 = (W * 0.863 + H * 0.505) / 88 * 1.1;
+      var T0 = [W / 2 - A[0] * s0, H / 2 - A[1] * s0], T1 = [W / 2 - 400 * s1, my - 369 * s1];
+      X = [(T1[0] - T0[0]) / (s0 - s1), (T1[1] - T0[1]) / (s0 - s1)]; F = [T0[0] + s0 * X[0], T0[1] + s0 * X[1]];
+      fw = Math.max(W, H * 16 / 9);
+      z1 = Math.max((g / 2 + 14) / (0.22 * fw), 0.9 * g / (0.32 * fw), (g * 0.9225 + 20) / (fw * 9 / 16));
+      x1 = W / 2 - 0.78 * fw * z1; y1 = my - 0.5 * fw * 9 / 16 * z1;
+      x0 = hoch ? klemm(W / 2 - 0.78 * fw, W - fw, 0) : W - fw; y0 = (H - fw * 9 / 16) / 2;              // am Handy steht der Lichtstrahl in der Mitte
+      var rand = parseFloat(getComputedStyle(weiter).left) || 20, platz = hoch ? W - 2 * rand : W / 2 - g * 0.24 - rand;   // die längsten Wörter passen immer
+      el.style.setProperty('--w', '100px');
+      var weit = Math.max.apply(null, $$('.paar__l, .paar__r', el).map(function (x) { return x.offsetWidth; }));
+      var wort = Math.min(hoch ? Math.min(W * 0.2, H * 0.1) : Math.min(W * 0.083, H * 0.15), platz / weit * 100);
+      el.style.setProperty('--w', wort + 'px'); el.style.setProperty('--und-b', g + 'px');
+      el.style.setProperty('--wy', (hoch ? my - g * 0.4613 - wort * 1.35 : my - g * 0.4613 + g * 0.9225 * 0.19) + 'px');
+      el.style.setProperty('--wy2', (my + g * 0.4613 + wort * 0.15) + 'px');
+      el.style.setProperty('--gl', (g * 0.24) + 'px'); el.style.setProperty('--gr', (g * 0.205) + 'px');
+      tore = hoch ? { a: 0.08, b: 0.86, p: [0.72, 1.38, 2.02] } : { a: 0.34, b: 1.3, p: [1.14, 1.8, 2.48] };
+      fenster = 0; plane();
+    };
+    var plane = function () { if (!fenster) fenster = requestAnimationFrame(male); };
+    var zug = new Feder(150, 24, function () { plane(); }); zug.genau = 0.0004;
+    function male() {
+      fenster = 0;
+      var q = zug.x, t = klemm((q - tore.a) / (tore.b - tore.a), 0, 1), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      var s = s0 * Math.pow(s1 / s0, e), Tx = F[0] - s * X[0], Ty = F[1] - s * X[1];
+      blende.setAttribute('transform', 'translate(' + Tx.toFixed(2) + ' ' + Ty.toFixed(2) + ') scale(' + s.toFixed(5) + ')');
+      var k = e, fh = fw * 9 / 16;                                                // der Film rückt nur so weit nach, wie das Papier seine Kanten schon verdeckt
+      [[x0, x1, Math.max(0, Tx - 16), 1], [y0, y1, Math.max(0, Ty - 16), 1], [x0 + fw, x1 + fw * z1, Math.min(W, Tx + 800 * s + 16), -1], [y0 + fh, y1 + fh * z1, Math.min(H, Ty + 738 * s + 16), -1]].forEach(function (r) {
+        var weg = (r[1] - r[0]) * r[3]; if (weg > 0) k = Math.min(k, klemm((r[2] - r[0]) * r[3] / weg, 0, 1));
+      });
+      film.style.transform = 'translate(' + (x0 + (x1 - x0) * k).toFixed(2) + 'px,' + (y0 + (y1 - y0) * k).toFixed(2) + 'px) scale(' + (1 + (z1 - 1) * k).toFixed(4) + ')';
+      stopp.toggleAttribute('data-hell', e > 0.42); kopf.toggleAttribute('data-misch', e > 0.002);
+      var n = q < tore.p[0] ? -1 : q < tore.p[1] ? 0 : q < tore.p[2] ? 1 : 2;
+      if (n !== akt) { akt = n; paare.forEach(function (li, i) { li._f.nach(i < n ? 1 : i > n ? -1 : 0); }); weiter.toggleAttribute('data-da', n === 2); }
+    }
+    var rollen = function () { zug.nach(klemm(-bahn.getBoundingClientRect().top / H, -0.2, 6)); };
+    mess(); zug.x = zug.ziel = klemm(-bahn.getBoundingClientRect().top / H, -0.2, 6); male();
+    new ResizeObserver(mess).observe(b); addEventListener('scroll', rollen, { passive: true });
+  })();
+
+  /* ---------------------------------------------------------------- Genua: der Rand schließt sich, das Schild folgt der Maus */
+  (function () {
+    var el = $('[data-ort]'); if (!el) return;
+    var schild = $('.ort__schild', el);
+    if (!still) {
+      el.setAttribute('data-rand', '');
+      var rollen = function () {
+        var r = el.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return;
+        el.style.setProperty('--m', (klemm((r.top - innerHeight * 0.12) / (innerHeight * 0.7), 0, 1) * Math.min(72, innerWidth * 0.055)).toFixed(1) + 'px');
+      };
+      rollen(); addEventListener('scroll', rollen, { passive: true }); addEventListener('resize', rollen);
+    }
+    if (!maus || still) return;
+    schild.setAttribute('data-folgt', '');
+    var stelle = function () { schild.style.transform = 'translate(' + fx.x.toFixed(1) + 'px,' + fy.x.toFixed(1) + 'px)'; };
+    var fx = new Feder(260, 28, stelle), fy = new Feder(260, 28, stelle), drin = false; fx.genau = fy.genau = 0.1;
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect(), x = klemm(e.clientX - r.left + 18, 8, r.width - schild.offsetWidth - 8), y = klemm(e.clientY - r.top + 20, 8, r.height - schild.offsetHeight - 8);
+      if (!drin) { drin = true; fx.x = x; fy.x = y; } fx.nach(x); fy.nach(y);
+    });
+    el.addEventListener('pointerleave', function () { drin = false; });
+  })();
+
+  /* ---------------------------------------------------------------- Fuß: die Lettern wenden sich
+     Nur die Platte unter dem Zeiger dreht sich ganz um, ihre Nachbarn neigen sich. Am Handy läuft einmal eine Welle durch. */
+  (function () {
+    var el = $('[data-lettern]'); if (!el || still) return;
+    var L = $$('.letter', el).map(function (b) {
+      var f = new Feder(105, 14, function (x) { var ruhe = Math.abs(x) < 0.05; b.style.transform = ruhe ? '' : 'perspective(' + tiefe + 'px) rotateX(' + x.toFixed(2) + 'deg)'; b.style.zIndex = ruhe ? '' : Math.round(Math.abs(x)); });
+      f.genau = 0.05; return { b: b, f: f };
+    }), tiefe = 900;
+    var mess = function () { tiefe = Math.round(L[0].b.offsetHeight * 4.2); }; mess(); addEventListener('resize', mess);
+    if (maus) {
+      var zeiger = function (e) {
+        var r = L.map(function (l) { return { l: l.b.offsetLeft, o: l.b.offsetTop, w: l.b.offsetWidth, h: l.b.offsetHeight }; }), R = el.getBoundingClientRect();
+        var x = e.clientX - R.left + el.offsetLeft, y = e.clientY - R.top + el.offsetTop;
+        L.forEach(function (l, i) {
+          var a = r[i], dx = Math.max(a.l - x, x - a.l - a.w, 0), dy = Math.max(a.o - y, y - a.o - a.h, 0), d = Math.hypot(dx, dy) / a.h;
+          l.f.nach(d === 0 ? 180 : d < 0.62 ? 38 * (1 - d / 0.62) : 0);
+        });
+      };
+      el.addEventListener('pointermove', zeiger);
+      el.addEventListener('pointerleave', function () { L.forEach(function (l) { l.f.nach(0); }); });
+    } else {
+      new IntersectionObserver(function (es, io) {
+        if (!es[0].isIntersecting) return; io.disconnect();
+        L.forEach(function (l, i) { setTimeout(function () { l.f.nach(180); setTimeout(function () { l.f.nach(0); }, 720); }, 150 + i * 95); });
+      }, { threshold: 0.6 }).observe(el);
+      L.forEach(function (l) { l.b.addEventListener('click', function () { l.f.nach(180); setTimeout(function () { l.f.nach(0); }, 900); }); });
+    }
+  })();
+  /* ---------------------------------------------------------------- Über uns: die Steinlagen schieben sich an ihren Platz, abwechselnd von links und rechts */
+  (function () {
+    var el = $('[data-bahnen]'); if (!el || still) return;
+    var lagen = $$('.bahn', el).map(function (b) { var s = $('.bahn__stein', b); s.setAttribute('data-lose', ''); return { b: b, s: s, oben: 0 }; });
+    var W = 0, H = 0, zug = new Feder(150, 24, male, scrollY); zug.genau = 0.4;
+    function male() {
+      lagen.forEach(function (l, i) {
+        var p = klemm((zug.x + H - l.oben) / (H * 0.52), 0, 1), x = Math.pow(1 - p, 2.4) * (i % 2 ? 1 : -1) * W * 0.62;
+        l.s.style.transform = Math.abs(x) < 0.3 ? '' : 'translateX(' + x.toFixed(1) + 'px)';
+      });
+    }
+    var mess = function () { W = el.clientWidth; H = innerHeight; lagen.forEach(function (l) { l.oben = l.b.getBoundingClientRect().top + scrollY; }); male(); };
+    mess(); new ResizeObserver(mess).observe(doc.body);
+    addEventListener('scroll', function () { zug.nach(scrollY); }, { passive: true });
+  })();
+
+  /* ---------------------------------------------------------------- Kompetenzen: das Gebiet unter der Maus dreht seine Farben um, am Handy das in der Bildmitte */
+  (function () {
+    var el = $('[data-gebiete]'); if (!el) return;
+    var alle = $$('.gebiet', el), von = function (g, oben) { g.style.setProperty('--von', oben ? '0%' : '100%'); };
+    if (maus) {
+      alle.forEach(function (g) {
+        var seite = function (e) { var r = g.getBoundingClientRect(); von(g, e.clientY - r.top < r.height / 2); };
+        g.addEventListener('pointerenter', function (e) { seite(e); g.getBoundingClientRect(); g.setAttribute('data-an', ''); });
+        g.addEventListener('pointerleave', function (e) { seite(e); g.removeAttribute('data-an'); });
+      });
+      return;
+    }
+    if (still || !('IntersectionObserver' in window)) return;
+    var y0 = scrollY;
+    var io = new IntersectionObserver(function (es) {
+      var runter = scrollY >= y0; y0 = scrollY;
+      es.forEach(function (e) { von(e.target, e.isIntersecting === runter); e.target.getBoundingClientRect(); e.target.toggleAttribute('data-an', e.isIntersecting); });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    alle.forEach(function (g) { io.observe(g); });
+  })();
+
+  /* ---------------------------------------------------------------- Formular: prüft, schickt ab, und zum Dank zeichnet die Feder das „&“ */
+  (function () {
+    var form = $('[data-form]'); if (!form) return;
+    var ok = $('#gesendet'), nicht = $('#fehler'), knopf = $('[type="submit"]', form), wort = knopf.textContent;
+    var thema = new URLSearchParams(location.search).get('thema');               // von einer Akte oder einem Rechtsgebiet: Thema schon gewählt
+    $$('[data-thema]', form).forEach(function (r) { if (r.dataset.thema === thema) r.checked = true; });
+    form.noValidate = true;
+    var felder = [form.elements.name, form.elements.email];
+    var pruefe = function (f) {
+      var gut = f.value.trim() !== '' && f.checkValidity();
+      $('#' + f.id + '-f').hidden = gut; if (gut) f.removeAttribute('aria-invalid'); else f.setAttribute('aria-invalid', 'true');
+      return gut;
+    };
+    felder.forEach(function (f) { f.addEventListener('input', function () { if (f.hasAttribute('aria-invalid')) pruefe(f); }); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var falsch = felder.filter(function (f) { return !pruefe(f); });
+      if (falsch.length) { falsch[0].focus(); return; }
+      var daten = new FormData(form), frei = function () { knopf.disabled = false; knopf.textContent = wort; };
+      knopf.disabled = true; knopf.textContent = knopf.dataset.sendet; nicht.removeAttribute('data-da');
+      fetch(form.getAttribute('action'), { method: 'POST', body: daten, headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (a) {
+          if (!a.ok) throw new Error('nicht gesendet');
+          frei(); form.setAttribute('data-fertig', ''); ok.setAttribute('data-da', ''); $('#feder').classList.remove('feder--warte'); ok.focus();
+        })
+        .catch(function () { frei(); nicht.setAttribute('data-da', ''); nicht.scrollIntoView({ block: 'center' }); });
+    });
+  })();
 })();

@@ -1,0 +1,107 @@
+/* ---------------------------------------------------------------- Der Film im „&“
+   Der Abschnitt beginnt randlos unter Wasser. Beim Scrollen schließt sich weißes Papier um das „&“, in seinen Strichen läuft
+   der Film weiter. Links und rechts davon wechseln die Paare: die linken Wörter fahren hoch, die rechten herunter. */
+.paare { position: relative; background: var(--weiss); color: var(--schwarz); }
+.paare__kopf { position: relative; z-index: 2; background: var(--schwarz); color: var(--weiss); }
+.paare__kopf .breite { padding-block: var(--space-3xl) var(--space-xl); }
+.paare__kopf p { max-width: 25em; margin-top: var(--space-lg); font-size: var(--text-lead); line-height: 1.4; }
+.paare__bild { position: relative; overflow: clip; height: 70svh; background: var(--schwarz); }
+.paare__film { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 88% 50%; }
+.paare__blende { display: none; }
+.paare__liste { display: grid; gap: var(--space-xl); padding: var(--space-2xl) var(--rand); }
+.paar { font-size: var(--text-h2); font-weight: 480; line-height: 1.06; letter-spacing: -0.035em; }
+.paar__text { max-width: 26em; margin-top: var(--space-xs); font-size: var(--text-lead); line-height: 1.4; }
+.paare__weiter { padding: 0 var(--rand) var(--space-3xl); }
+.paare__stopp { position: absolute; left: var(--rand); bottom: var(--space-lg); z-index: 4; display: none; align-items: center; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--weiss); font-size: var(--text-klein); text-decoration: underline; text-underline-offset: 0.2em; }
+.js .paare__stopp { display: flex; }
+
+/* in Bewegung: die Bühne bleibt stehen, solange der Abschnitt vorbeizieht */
+.paare[data-bewegt] { isolation: isolate; }
+.paare[data-bewegt] .paare__bahn { height: 430svh; }
+.paare[data-bewegt] .paare__buehne { position: sticky; top: 0; height: 100svh; overflow: clip; container-type: size; }
+.paare[data-bewegt] .paare__bild { position: absolute; inset: 0; height: auto; }
+.paare[data-bewegt] .paare__film { width: max(100cqw, 177.78cqh); height: auto; aspect-ratio: 16 / 9; object-fit: fill; transform-origin: 0 0; will-change: transform; }
+.paare[data-bewegt] .paare__blende { display: block; position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; fill: var(--weiss); }
+.paare[data-bewegt] .paare__liste { position: absolute; inset: 0; z-index: 3; display: block; padding: 0; pointer-events: none; }
+.paare[data-bewegt] .paar { font-size: var(--w); line-height: 1.1; }
+.paare[data-bewegt] .paar__u { position: absolute; width: 1px; overflow: hidden; clip-path: inset(50%); }
+.paare[data-bewegt] .paar__l, .paare[data-bewegt] .paar__r { position: absolute; top: var(--wy); overflow: clip; padding-block: 0.04em 0.14em; white-space: nowrap; }
+.paare[data-bewegt] .paar__l { right: calc(50% + var(--gl)); padding-left: 0.04em; }
+.paare[data-bewegt] .paar__r { left: calc(50% + var(--gr)); padding-right: 0.04em; }
+.paare[data-bewegt] .paar__l span, .paare[data-bewegt] .paar__r span { display: block; will-change: transform; }
+.paare[data-bewegt] .paar__text { position: absolute; left: var(--rand); bottom: 14.5svh; width: calc(50% - var(--und-b) * 0.5 - var(--rand) - 1.25rem); margin: 0; font-size: clamp(1.0625rem, 1.4vw, 1.375rem); }
+.paare[data-bewegt] .paare__weiter { position: absolute; left: var(--rand); bottom: 8.5svh; z-index: 4; padding: 0; opacity: 0; visibility: hidden; transition: opacity var(--mittel) linear, visibility 0s var(--mittel); }
+.paare[data-bewegt] .paare__weiter[data-da] { opacity: 1; visibility: visible; transition: opacity var(--mittel) linear; }
+.paare[data-bewegt] .paare__stopp { left: auto; right: var(--rand); bottom: auto; top: 5.25rem; }
+.paare[data-bewegt] .paare__stopp[data-hell] { color: var(--schwarz); }
+
+@media (min-width: 56.25rem) {
+  .paare[data-bewegt] .paare__kopf { position: absolute; inset: 0 0 auto; height: 100svh; background: none; color: var(--weiss); pointer-events: none; }
+  .paare[data-bewegt] .paare__kopf[data-misch] { mix-blend-mode: difference; }
+  .paare[data-bewegt] .paare__kopf .breite { position: absolute; inset: auto 0 0; padding-block: 0 11svh; }
+  .paare[data-bewegt] .paare__kopf h2 { max-width: 7.2em; }
+}
+@media (max-width: 56.24rem) {
+  .paare[data-bewegt] .paare__bahn { height: 380svh; }
+  .paare[data-bewegt] .paar__l { right: auto; left: var(--rand); }
+  .paare[data-bewegt] .paar__r { left: auto; right: var(--rand); top: var(--wy2); }
+  .paare[data-bewegt] .paar__text { left: var(--rand); right: var(--rand); bottom: auto; top: calc(var(--wy2) + var(--w) * 1.5); width: auto; font-size: var(--text); }
+  .paare[data-bewegt] .paare__weiter { bottom: 4svh; }
+  .paare[data-bewegt] .paare__stopp { top: 4.5rem; }
+}
+
+/* ---------------------------------------------------------------- Festpreis */
+.preis .gross { max-width: 11em; font-size: clamp(2.375rem, 7.4vw, 7.25rem); }
+.preis__zeile { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl) var(--space-2xl); align-items: end; margin-top: var(--space-3xl); }
+.preis__gross { max-width: 15em; font-size: clamp(1.625rem, 3.1vw, 3rem); font-weight: 440; line-height: 1.12; letter-spacing: -0.03em; }
+.preis__klein { display: grid; justify-items: start; gap: var(--space-lg); }
+.preis__klein p { max-width: 27em; }
+@media (max-width: 56.24rem) { .preis__zeile { grid-template-columns: minmax(0, 1fr); margin-top: var(--space-2xl); } }
+
+/* ---------------------------------------------------------------- Genua, von Rand zu Rand
+   Der schmale weiße Rand schließt sich beim Scrollen. Neben der Maus steht, was der Klick macht: Karte zeigen. */
+.ort__foto { position: relative; display: block; overflow: clip; color: var(--weiss); }
+.ort__foto img { width: 100%; height: min(94svh, 62rem); object-fit: cover; object-position: 50% 38%; }
+.js .ort__foto[data-rand] { clip-path: inset(var(--m, 0px)); will-change: clip-path; }
+.ort__schild { position: absolute; right: var(--rand); bottom: var(--space-lg); padding: var(--space-sm) var(--space-md); background: var(--weiss); color: var(--schwarz); font-weight: 500; line-height: 1.2; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) {
+  .js .ort__schild[data-folgt] { right: auto; bottom: auto; left: 0; top: 0; opacity: 0; pointer-events: none; will-change: transform; transition: opacity var(--kurz) linear; }
+  .js .ort__foto:hover .ort__schild[data-folgt] { opacity: 1; }
+}
+.ort__foto:focus-visible { outline: 0; }
+.ort__foto:focus-visible .ort__schild { outline: 3px solid var(--schwarz); outline-offset: 3px; opacity: 1; }
+.ort__text { padding-block: var(--space-2xl) var(--space-4xl); }
+.ort__zeile { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl) var(--space-2xl); margin-top: var(--space-xl); }
+.ort__zeile > p { max-width: 27em; font-size: var(--text-lead); line-height: 1.4; }
+.ort__direkt { display: grid; gap: var(--space-2xs); justify-items: start; font-size: var(--text-lead); line-height: 1.4; }
+.ort__nachweis { margin-top: var(--space-xl); font-size: var(--text-klein); }
+@media (max-width: 56.24rem) {
+  .ort__foto img { height: 74svh; object-position: 32% 40%; }
+  .ort__zeile { grid-template-columns: minmax(0, 1fr); }
+  .ort__text { padding-block: var(--space-xl) var(--space-3xl); }
+}
+
+/* ---------------------------------------------------------------- Fuß
+   Der Name ist aus Lettern-Platten gesetzt: vorn Weiß auf Schwarz, hinten Schwarz auf Weiß. */
+.fuss { padding-block: var(--space-3xl) var(--space-lg); overflow: clip; container-type: inline-size; }
+.fuss__oben { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); }
+.fuss__satz { max-width: 17em; font-size: var(--text-titel); line-height: 1.2; letter-spacing: -0.022em; }
+.fuss__oben .split { margin-top: var(--space-lg); }
+.fuss__seiten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs) var(--space-lg); align-content: start; }
+.fuss__seiten a { display: inline-block; padding-block: 0.2em; text-decoration: none; }
+.fuss__seiten a:hover { text-decoration: underline; }
+.fuss__klein { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-md) var(--space-2xl); margin-top: var(--space-2xl); font-size: var(--text-klein); line-height: 1.5; }
+.fuss__klein p { max-width: 36em; }
+.lettern { display: flex; justify-content: center; margin-top: var(--space-2xl); font-size: calc((100cqi - 2 * var(--rand)) / 5.83); font-weight: 480; font-stretch: 100%; line-height: 1; letter-spacing: 0; white-space: nowrap; user-select: none; cursor: default; }
+.lettern__zeile { display: flex; }
+.letter { position: relative; display: block; height: 1.12em; transform-style: preserve-3d; }
+.letter > span { display: grid; place-items: center; height: 100%; padding-inline: 0.012em; background: var(--schwarz); color: var(--weiss); backface-visibility: hidden; }
+.letter > span + span { position: absolute; inset: 0; background: var(--weiss); color: var(--schwarz); transform: rotateX(180deg); }
+.letter--leer { width: 0.17em; }
+@media (max-width: 56.24rem) {
+  .fuss { padding-top: var(--space-2xl); }
+  .fuss__oben, .fuss__klein { grid-template-columns: minmax(0, 1fr); }
+  .lettern { flex-direction: column; align-items: flex-start; padding-inline: var(--rand); font-size: calc((100cqi - 2 * var(--rand)) / 3.02); line-height: 0.96; }
+  .letter { height: 0.98em; }
+  .lettern__zeile > .letter--leer:last-child { display: none; }
+}
