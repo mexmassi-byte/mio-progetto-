@@ -34,6 +34,9 @@
   /* ein Rand für alles: 20 px am Handy, 56 px am Laptop, 134 px bei 1920. So stehen Kopf, Hero, Abschnitte und Fuß auf derselben Kante. */
   --rand: max(clamp(1.25rem, 3.9vw, 3.5rem), 16.25vw - 11.125rem);
 
+  /* Höhe der festen Kopfzeile */
+  --kopf: 4.5rem;
+
   /* Bewegung */
   --kurz: 0.18s;
   --mittel: 0.42s;
@@ -47,3 +50,4 @@
   --z-oben: 10;
   --z-kopf: 300;
 }
+@media (max-width: 56.24rem) { :root { --kopf: 4rem; } }

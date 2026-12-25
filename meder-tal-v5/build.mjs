@@ -35,7 +35,7 @@ const V_CSS = kurz(css), V_JS = kurz(js);
 const UND = lies("src/und.txt").trim();        // Umriss des „&“ (Baskervville Italic, OFL)
 const FEDER = lies("src/feder.txt").trim();    // die neun Striche, mit denen es gezeichnet wird
 const datenschutz = JSON.parse(lies("src/datenschutz.json"));
-const esc = (s) => s.replace(/&(?!amp;|nbsp;)/g, "&amp;").replace(/</g, "&lt;");
+const esc = (s) => s.replace(/&(?!amp;|nbsp;)/g, "&amp;").replace(/</g, "&lt;").replace(/(\p{L})'(\p{L})/gu, "$1’$2");
 const glatt = (s) => s.replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/<[^>]+>/g, "");
 const adr = (lang, seite) => ADRESSE + (lang === "en" ? "en/" : "") + (seite === "start" ? "" : L[lang].dateien[seite]);
 
@@ -163,7 +163,7 @@ ${menue(key)}
   <div class="start__lage">${portraet(T, "start__bild start__bild--t", { sizes: heroSizes, alt: t.portraet(T.name), zuerst: true })}${und("feder")}</div>
   <div class="start__lage start__lage--s">${portraet(M, "start__bild start__bild--m", { sizes: heroSizes, alt: t.portraet(M.name), zuerst: true })}${und("feder")}</div>
   <div class="start__oben">
-    <h1 id="titel"><span class="l">${S.h1[0]}</span> <span class="u">&amp;</span> <span class="r">${S.h1[1]}</span></h1>
+    <h1 id="titel"><span class="l auf-weiss">${S.h1[0]}</span> <span class="u">&amp;</span> <span class="r">${S.h1[1]}</span></h1>
     <p class="start__satz">${S.satz}</p>
     <div class="start__knopf">${split()}</div>
     ${person(M, "m")}
@@ -215,7 +215,7 @@ ${P.liste.map(([l, r, x]) => `    <li><p class="paar"><span class="paar__l"><spa
   const paarkopf = ({ h1: [l, r], satz, art = "", bild = "" }) => `<section class="paarkopf${art && ` paarkopf--${art}`}" aria-labelledby="titel">
   <div class="paarkopf__lage">${und()}</div>
   <div class="paarkopf__lage paarkopf__lage--s">${bild}${und()}</div>
-  <h1 id="titel"><span class="l">${l}</span> <span class="nur-vorlesen">&amp;</span> <span class="r">${r}</span></h1>
+  <h1 id="titel"><span class="l">${l}</span> <span class="nur-vorlesen">&amp;</span> <span class="r auf-weiss">${r}</span></h1>
   <p class="paarkopf__satz">${satz}</p>
 </section>`;
   const anfrage = (id) => `${f.kontakt}?thema=${id}#schreiben`;
@@ -269,7 +269,7 @@ ${G.gebiete.map((g) => `    <li class="gebiet"><div class="breite gebiet__innen"
   </div>`;
   seite("team", { titel: E.titel, beschreibung: E.beschreibung, main: `
 <section class="partner" aria-labelledby="titel">
-  <h1 id="titel"><span class="l">${M.name}</span> <span class="nur-vorlesen">&amp;</span> <span class="r">${T.name}</span></h1>
+  <h1 id="titel"><span class="l">${M.name}</span> <span class="nur-vorlesen">&amp;</span> <span class="r auf-weiss">${T.name}</span></h1>
   ${haelfte(M, "schwarz")}
   ${haelfte(T, "weiss")}
 </section>
@@ -284,7 +284,7 @@ ${G.gebiete.map((g) => `    <li class="gebiet"><div class="breite gebiet__innen"
   const thema = (id, name) => `<label><input type="radio" name="topic" value="${name}" data-thema="${id}"><span>${name}</span></label>`;
   seite("kontakt", { titel: C.titel, beschreibung: C.beschreibung, feder: true, main: `
 <section class="kontakt" aria-labelledby="titel">
-  <h1 id="titel"><span class="l">${C.h1[0]}</span> <span class="nur-vorlesen">&amp;</span> <span class="r">${C.h1[1]}</span></h1>
+  <h1 id="titel"><span class="l">${C.h1[0]}</span> <span class="nur-vorlesen">&amp;</span> <span class="r auf-weiss">${C.h1[1]}</span></h1>
   <div class="kontakt__haelfte schwarz" id="anrufen">
     <div class="kontakt__fest"><p class="kontakt__satz">${C.anrufenP}</p>
     <div class="kontakt__leute">
@@ -303,8 +303,7 @@ ${partner.map((p) => `      <div class="kontakt__person">${portraet(p, "", { siz
       <div class="feld"><label for="email">${F.email}</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" aria-describedby="email-f"><p class="feld__fehler" id="email-f" hidden>${F.fehlerEmail}</p></div></div>
       <div class="feld"><label for="nachricht">${F.nachricht}</label><textarea id="nachricht" name="message" rows="3" maxlength="2000" aria-describedby="nachricht-h"></textarea><p class="feld__hinweis" id="nachricht-h">${F.hinweis}</p></div>
       <div class="form__falle" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
-      <button class="knopf" type="submit" data-sendet="${F.sendet}">${F.senden}</button>
-      <p class="form__notiz">${F.notiz(f)}</p>
+      <div class="form__ende"><button class="knopf" type="submit" data-sendet="${F.sendet}">${F.senden}</button><p class="form__notiz">${F.notiz(f)}</p></div>
     </form>
     ${und()}
   </div>
@@ -322,9 +321,7 @@ ${partner.map((p) => `      <div class="kontakt__person">${portraet(p, "", { siz
   /* ---------------------------------------------------------------- Impressum und Datenschutz, Wortlaut unverändert */
   const recht = (key, andereSeite, text) => seite(key, { titel: `${t[key]}: Meder &amp; Tal`, beschreibung: t.rechtlich(t[key]), main: `
 <article class="recht">
-  <header class="recht__kopf schwarz"><div>
-    <div class="recht__paar"><h1>${t[key]}</h1>${und()}<a href="${f[andereSeite]}">${t[andereSeite]}</a></div>
-  </div></header>
+  <div class="recht__kopf schwarz"><header class="recht__paar"><h1>${t[key]}</h1>${und()}<a href="${f[andereSeite]}">${t[andereSeite]}</a></header></div>
   <div class="recht__text weiss">
 ${text}
   </div>
@@ -347,7 +344,7 @@ ${text}
   /* ---------------------------------------------------------------- 404, eine für beide Sprachen */
   if (t.fehlt) seite("fehlt", { titel: t.fehlt.titel, beschreibung: t.fehlt.beschreibung, main: `
 <section class="fehlt" aria-labelledby="titel">
-  <h1 id="titel"><span class="l">${t.fehlt.h1[0]}</span> <span class="nur-vorlesen">&amp;</span> <span class="r">${t.fehlt.h1[1]}</span></h1>
+  <h1 id="titel"><span class="l">${t.fehlt.h1[0]}</span> <span class="nur-vorlesen">&amp;</span> <span class="r auf-weiss">${t.fehlt.h1[1]}</span></h1>
   <div class="fehlt__haelfte schwarz">${und()}</div>
   <div class="fehlt__haelfte weiss">${und()}</div>
   <div class="fehlt__text"><p>${t.fehlt.satz}</p><p><a class="knopf fehlt__heim" href="${f.start}">${t.fehlt.heim}</a></p><p><a href="en/index.html" hreflang="en" lang="en">${t.fehlt.en}</a></p></div>

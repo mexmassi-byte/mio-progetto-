@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------- Kopf
    Zwei Blöcke in den Ecken: links Schwarz mit dem Namen, rechts Weiß mit Telefon und Menü. In der Startszene
    verschmelzen sie mit den Feldern, auf jeder anderen Fläche stehen sie als Block. Aus ihnen wachsen die Menühälften. */
-.kopf { --kopf: 4.5rem; position: fixed; inset: 0 0 auto; z-index: var(--z-kopf); display: flex; justify-content: space-between; pointer-events: none; transition: transform var(--mittel) var(--raus); }
+.kopf { position: fixed; inset: 0 0 auto; z-index: var(--z-kopf); display: flex; justify-content: space-between; pointer-events: none; transition: transform var(--mittel) var(--raus); }
 .kopf[data-weg]:not(:focus-within) { transform: translateY(-101%); }
 .kopf__marke, .kopf__rechts { display: flex; align-items: center; height: var(--kopf); pointer-events: auto; white-space: nowrap; font-weight: 500; }
 .kopf__marke { --tinte: var(--weiss); padding-inline: var(--rand) var(--space-lg); background: var(--schwarz); color: var(--weiss); font-size: 1.375rem; letter-spacing: -0.03em; text-decoration: none; }
@@ -11,7 +11,6 @@
 .kopf__menue { display: grid; place-items: center; min-height: 2.75rem; padding: 0; border: 0; background: none; cursor: pointer; }
 .kopf__tel:hover, .kopf__menue:hover { text-decoration: underline; }
 @media (max-width: 56.24rem) {
-  .kopf { --kopf: 4rem; }
   .kopf__tel { display: none; }
   .kopf__marke { font-size: 1.25rem; }
 }
@@ -19,10 +18,10 @@
 /* ---------------------------------------------------------------- Menü
    Links kommt die schwarze Hälfte mit den Seiten, rechts die weiße mit den Kontakten; am Handy von oben und unten.
    Jede Hälfte trägt ihr halbes „&“. Treffen sie sich, ist das Zeichen ganz. */
-.menue { --weg: -100.5%; position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: clip; grid-template-columns: 1fr 1fr; }
+.menue { --weg: -100.5%; position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: clip; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .menue[open] { display: grid; }
 .menue::backdrop { background: none; }
-.menue__haelfte { position: relative; display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 6rem var(--rand) var(--space-2xl); overflow: clip; transition: transform 0.5s var(--hin); }
+.menue__haelfte { position: relative; display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: var(--space-3xl) var(--rand) var(--space-2xl); overflow: clip; transition: transform 0.5s var(--hin); }
 .menue__haelfte--s { transform: translateX(var(--weg)); }
 .menue__haelfte--w { transform: translateX(calc(-1 * var(--weg))); padding-left: 12vw; }
 .menue[data-offen] .menue__haelfte { transform: none; transition: transform 0.72s var(--raus); }
@@ -45,7 +44,7 @@
   .menue__seiten a:hover { font-stretch: 125%; }
 }
 @media (max-width: 56.24rem) {
-  .menue { grid-template-columns: 1fr; grid-template-rows: 56fr 44fr; }
+  .menue { grid-template-columns: minmax(0, 1fr); grid-template-rows: 56fr 44fr; }
   .menue__haelfte { padding-block: 4.5rem var(--space-lg); }
   .menue__haelfte--s { transform: translateY(var(--weg)); }
   .menue__haelfte--w { transform: translateY(calc(-1 * var(--weg))); padding: var(--space-xl) var(--rand); }
@@ -64,7 +63,7 @@
    Der Hauptknopf teilt sich in zwei Hälften, dahinter stehen „Anrufen“ und „Schreiben“ mit dem „&“ dazwischen. */
 .knopf { display: inline-grid; place-items: center; min-height: 3.25rem; padding: 0 var(--space-lg); border: 1.5px solid var(--tinte); background: var(--tinte); color: var(--grund); font-weight: 500; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; transition: background-color var(--kurz) linear, color var(--kurz) linear; }
 .knopf:active { background: var(--grund); color: var(--tinte); }
-.knopf:disabled { opacity: 0.6; cursor: default; }
+.knopf:disabled { background: var(--grund); color: var(--tinte); border-style: dashed; cursor: progress; }
 @media (hover: hover) and (pointer: fine) { .knopf:hover { background: var(--grund); color: var(--tinte); } }
 
 .split { position: relative; display: inline-grid; min-width: 16.5rem; height: 3.25rem; overflow: clip; overflow-clip-margin: 6px; isolation: isolate; color: var(--tinte); font-weight: 500; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; }
@@ -73,7 +72,7 @@
 .split__wort::before, .split__wort::after { content: attr(data-wort); content: attr(data-wort) / ""; position: absolute; inset: 0; display: grid; place-items: center; background: var(--tinte); color: var(--grund); transition: transform var(--mittel) var(--raus); }
 .split__wort::before { clip-path: inset(0 50% 0 0); }
 .split__wort::after { clip-path: inset(0 0 0 50%); }
-.split__paar { grid-area: 1 / 1; position: relative; display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--tinte); opacity: 0; transition: opacity 0s var(--mittel); }
+.split__paar { grid-area: 1 / 1; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1.5px solid var(--tinte); opacity: 0; transition: opacity 0s var(--mittel); }
 html:not(.js) .split__paar { display: none; }
 .js .split:is([data-offen], :focus-within) .split__paar { opacity: 1; transition-delay: 0s; }
 .split__paar a { display: grid; place-items: center; text-underline-offset: 0.3em; }

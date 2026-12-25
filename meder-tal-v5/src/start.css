@@ -13,9 +13,8 @@
 
 .start__oben { position: absolute; inset: 0; z-index: var(--z-inhalt); pointer-events: none; }
 .start__oben a, .start__oben button, .start__oben p, .start__oben h1 { pointer-events: auto; }
-.start h1 { position: absolute; left: var(--rand); right: var(--rand); top: calc(var(--h) + var(--hoch) * 0.052); display: flex; justify-content: space-between; font-size: var(--wort); font-stretch: 125%; line-height: 1; white-space: nowrap; }
+.start h1 { color: var(--weiss); position: absolute; left: var(--rand); right: var(--rand); top: calc(var(--h) + var(--hoch) * 0.052); display: flex; justify-content: space-between; font-size: var(--wort); font-stretch: 125%; line-height: 1; white-space: nowrap; }
 .start h1 .u { opacity: 0; }
-.start h1 .r { color: var(--weiss); }
 .start__satz { position: absolute; left: var(--rand); top: calc(var(--h) + var(--hoch) * 0.052 + var(--wort) * 1.22); width: min(29vw, 17em); font-size: var(--text-lead); line-height: 1.36; text-wrap: balance; }
 .start__knopf { --tinte: var(--weiss); --grund: var(--schwarz); position: absolute; right: var(--rand); top: calc(var(--h) + var(--hoch) * 0.052 + var(--wort) * 1.22 + 0.3rem); color: var(--weiss); }
 
@@ -63,7 +62,8 @@
   .start__bild--m { bottom: calc(100% - var(--a)); left: calc(66% - 0.4345 * 1.2734 * var(--p)); }
   .start__bild--t { bottom: calc(100% - var(--c)); left: calc(66% - 0.464 * 1.227 * var(--p)); }
   .start .und { left: calc(var(--rand) - 0.02 * var(--und)); top: var(--a); transform: translateY(-50%); }
-  .start h1 { display: block; top: calc(var(--c) + 2.6svh); color: var(--weiss); font-stretch: 100%; }
+  .start h1 { display: block; top: calc(var(--c) + 2.6svh); font-stretch: 100%; }
+  .start .auf-weiss { color: inherit; }
   .start h1 .u { opacity: 1; }
   .start__satz { top: calc(var(--c) + 2.6svh + var(--wort) * 1.32); width: auto; right: var(--rand); color: var(--weiss); font-size: var(--text); line-height: 1.4; }
   .start__knopf { top: auto; bottom: 2.6svh; left: var(--rand); right: var(--rand); }

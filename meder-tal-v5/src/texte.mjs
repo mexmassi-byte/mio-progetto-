@@ -75,7 +75,7 @@ export const L = {
     ueber: {
       titel: "Über uns: Meder &amp; Tal, Anwälte mit eigenem Startup",
       beschreibung: "Studium in Frankfurt und Mailand, Promotion in Berkeley und Oxford, internationale Großkanzleien, dann das eigene B2B-Software-Startup bis zum Verkauf: der Weg von Dr. Manuel Meder und Dr. Michael Tal.",
-      h1: ["Großkanzlei", "Startup"], satz: "Wir haben in beiden Welten gearbeitet. Diese Erfahrung steckt heute in jeder Beratung.",
+      h1: ["Großkanzlei", "Startup"], satz: "Wir haben in beiden Welten gearbeitet. Diese Erfahrung steckt in jeder Beratung.",
       wegH: "Der Weg hierher",
       weg: [
         ["Studium", "Frankfurt am Main und Mailand."],
@@ -129,7 +129,7 @@ export const L = {
       },
       ortH: "Vor Ort in Genua",
     },
-    fehlt: { titel: "Seite nicht gefunden: Meder &amp; Tal", beschreibung: "Diese Seite gibt es nicht.", h1: ["Gesucht", "nicht gefunden"], satz: `Diese Seite gibt es nicht oder nicht mehr. <span lang="en">This page does not exist.</span>`, heim: "Zur Startseite", en: "English site" },
+    fehlt: { titel: "Seite nicht gefunden: Meder &amp; Tal", beschreibung: "Diese Seite gibt es nicht.", h1: ["Gesucht", "nicht gefunden"], satz: `Diese Seite gibt es nicht. <span lang="en">This page does not exist.</span>`, heim: "Zur Startseite", en: "English site" },
     rechtlich: (h) => `${h} der MEDER &amp; TAL Partnerschaft von Rechtsanwälten, Genua.`,
 
     // Ergänzung der Datenschutzerklärung um das Kontaktformular und, falls eingeschaltet, um die Statistik (wie in der letzten Fassung)
@@ -211,7 +211,7 @@ export const L = {
     ueber: {
       titel: "About: Meder &amp; Tal, lawyers with a startup of their own",
       beschreibung: "Studies in Frankfurt and Milan, doctorates at Berkeley and Oxford, international law firms, then their own B2B software startup through to its sale: the path of Dr. Manuel Meder and Dr. Michael Tal.",
-      h1: ["Big law", "Startup"], satz: "We have worked in both worlds. That experience goes into every piece of advice today.",
+      h1: ["Big law", "Startup"], satz: "We have worked in both worlds. That experience shapes all our advice.",
       wegH: "How we got here",
       weg: [
         ["Studies", "Law in Frankfurt am Main and Milan."],

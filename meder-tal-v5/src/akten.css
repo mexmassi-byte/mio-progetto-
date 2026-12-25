@@ -16,7 +16,7 @@
 .akte__name { display: block; }
 .js .akte__name { position: absolute; left: 50%; bottom: 6.5rem; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); white-space: nowrap; }
 .js .akte h3 button::after { content: ""; position: absolute; left: 50%; bottom: 1.75rem; width: 2.75rem; height: 2.75rem; border: 3px solid var(--t); border-radius: 50%; transform: translateX(-50%); }
-.js .akte__deckel { position: absolute; left: 0; top: 0; width: var(--p, 40rem); height: var(--h); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: clamp(1.5rem, 2.6vw, 2.75rem); border: 1.5px solid var(--schwarz); border-left-color: var(--t); background: var(--f); color: var(--t); --tinte: var(--t); --grund: var(--f); backface-visibility: hidden; }
+.js .akte__deckel { position: absolute; left: 0; top: 0; width: var(--p, 40rem); height: var(--h); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: clamp(var(--space-lg), 2.6vw, 2.75rem); border: 1.5px solid var(--schwarz); border-left-color: var(--t); background: var(--f); color: var(--t); --tinte: var(--t); --grund: var(--f); backface-visibility: hidden; }
 .js .akte__deckel p { max-width: 15.5em; margin: 0; font-size: clamp(1.75rem, 2.75vw, 2.625rem); font-weight: 420; font-stretch: 100%; line-height: 1.14; letter-spacing: -0.03em; }
 .js .akte h3, .js .akte__deckel { will-change: transform; }
 .akte__deckel[data-leer] > * { visibility: hidden; }                              /* die gefaltete Reihe am Anfang zeigt leere Deckel statt gequetschter Schrift */

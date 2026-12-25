@@ -20,3 +20,6 @@ button { cursor: pointer; }
 .sprung { position: fixed; left: var(--rand); top: 0; z-index: calc(var(--z-kopf) + 1); padding: var(--space-sm) var(--space-md); background: var(--weiss); color: var(--schwarz); transform: translateY(-120%); }
 .sprung:focus { transform: none; }
 .tel { white-space: nowrap; font-feature-settings: "tnum", "lnum"; }
+
+/* Ein Titel über zwei Hälften: Er ist weiß, wo er auf Schwarz steht. Das Wort auf der weißen Hälfte nimmt die Tinte seines Grundes. */
+.auf-weiss { color: var(--schwarz); }
