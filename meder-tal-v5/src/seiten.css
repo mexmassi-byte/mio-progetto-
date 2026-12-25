@@ -2,7 +2,10 @@
    Jede Seite teilt sich anders. Die schwarze Fläche fährt an ihren Platz und dreht dabei das „&“ und die Wörter um. */
 .lager { position: absolute; width: 0; height: 0; overflow: hidden; }
 
-.paarkopf { --und: min(35vw, 62svh); --wort: min(6.7vw, 12.5svh); position: relative; height: 92svh; min-height: 34rem; max-height: 60rem; overflow: clip; background: var(--weiss); color: var(--schwarz); }
+/* die Wörter richten sich nach dem Platz: links bis zur Grenze (Großkanzlei: 6,42 em), rechts bis zum Fuß des „&“ (Startup: 3,99 em) */
+.paarkopf { --hoch: clamp(34rem, 92svh, 60rem); --und: min(35vw, var(--hoch) * 0.674);
+  --wort: min(6.7vw, var(--hoch) * 0.136, (50vw - var(--rand) - 2.5rem) / 6.42, (50vw - var(--rand) - var(--und) * 0.5 - 1.5rem) / 3.99);
+  position: relative; height: var(--hoch); overflow: clip; background: var(--weiss); color: var(--schwarz); }
 .paarkopf__lage { position: absolute; inset: 0; }
 .paarkopf__lage--s { background: var(--schwarz); color: var(--weiss); clip-path: inset(0 50% 0 0); }
 .paarkopf .und { top: 57%; width: var(--und); transform: translate(-50%, -50%); }
@@ -19,7 +22,7 @@
 @keyframes grenze-oben { from { clip-path: inset(0 0 100% 0); } }
 
 /* waagerecht geteilt: oben das Wasser, unten Papier */
-.paarkopf--quer { --und: min(37vw, 66svh); --wort: min(13vw, 21svh); }
+.paarkopf--quer { --und: min(37vw, var(--hoch) * 0.717); --wort: min(13vw, var(--hoch) * 0.228); }
 .paarkopf--quer .paarkopf__lage--s { clip-path: inset(0 0 50% 0); }
 .paarkopf--quer .und { left: auto; right: calc(var(--rand) + 1vw); top: 50%; transform: translateY(-50%); }
 .paarkopf--quer h1 .l, .paarkopf--quer h1 .r { left: calc(var(--rand) - 0.05em); right: auto; top: auto; bottom: auto; font-stretch: 100%; }
@@ -29,7 +32,7 @@
 .paarkopf__bild { position: absolute; left: 0; top: 0; width: 100%; height: 50%; object-fit: cover; object-position: 50% 14%; }
 
 @media (max-width: 56.24rem) {
-  .paarkopf, .paarkopf--quer { --und: min(54vw, 30svh); --wort: min(15.6vw, 9svh); height: auto; min-height: 0; max-height: none; display: grid; grid-template-rows: minmax(17rem, 41svh) auto; }
+  .paarkopf, .paarkopf--quer { --und: min(54vw, 30svh); --wort: min(15.6vw, 9svh); height: auto; display: grid; grid-template-rows: minmax(17rem, 41svh) auto; }
   .paarkopf__lage--s, .paarkopf--quer .paarkopf__lage--s { bottom: auto; height: max(17rem, 41svh); clip-path: none; overflow: clip; animation: none; }
   .paarkopf .und, .paarkopf--quer .und { left: auto; right: var(--rand); top: max(17rem, 41svh); transform: translateY(-50%); }
   .paarkopf h1 { display: contents; }
@@ -103,7 +106,7 @@
 
 /* ---------------------------------------------------------------- Team
    Zwei Hälften, die sich wie zwei Druckplatten gegeneinander verschieben, bis das „&“ zwischen den Namen passt. */
-.partner { --name: min(5.3vw, 9.4svh); position: relative; display: grid; grid-template-columns: 1fr 1fr; overflow: clip; background: var(--weiss); }
+.partner { --name: min(5.3vw, 9.4svh, (50vw - var(--rand) - 2rem) / 8.16); position: relative; display: grid; grid-template-columns: 1fr 1fr; overflow: clip; background: var(--weiss); }
 .partner h1 { position: absolute; inset: 0; z-index: 2; font-size: var(--name); line-height: 1; white-space: nowrap; pointer-events: none; }
 .partner h1 .l, .partner h1 .r { position: absolute; top: calc(8.4rem - 0.36em); }
 .partner h1 .l { left: calc(var(--rand) - 0.06em); color: var(--weiss); }

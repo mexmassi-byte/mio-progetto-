@@ -133,6 +133,7 @@ ${key === "fehlt" ? `<meta name="robots" content="noindex">` : `<link rel="canon
 <link rel="preload" href="${A}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${A}fonts/und.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="${A}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${A}apple-touch-icon.png">
 <link rel="stylesheet" href="${A}site.css?v=${V_CSS}">
 <script>${JS_FLAGGE}</script>
 ${STATISTIK.domain ? `<script defer data-domain="${STATISTIK.domain}" src="${STATISTIK.src}"></script>\n` : ""}${key === "start" ? jsonLd(t) : ""}</head>
@@ -419,7 +420,7 @@ RedirectMatch 404 "^/(fonts|img|media)/?$"
   <FilesMatch "\\.(css|js|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
-  <FilesMatch "\\.(webp|avif|jpg|svg|mp4|webm)$">
+  <FilesMatch "\\.(webp|avif|jpg|png|svg|mp4|webm)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
 </IfModule>
