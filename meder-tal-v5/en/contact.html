@@ -21,7 +21,7 @@
 <link rel="preload" href="../fonts/und.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../site.css?v=1377ff4ace">
+<link rel="stylesheet" href="../site.css?v=d7292e80c0">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -37,21 +37,21 @@
   <div class="kontakt__haelfte schwarz" id="anrufen">
     <div class="kontakt__fest"><p class="kontakt__satz">You can reach both partners directly.</p>
     <div class="kontakt__leute">
-      <div class="kontakt__person"><picture><source type="image/avif" srcset="../img/meder-520.avif 662w, ../img/meder-840.avif 1070w, ../img/meder-1240.avif 1579w" sizes="20rem"><img class="" src="../img/meder-840.webp" srcset="../img/meder-520.webp 662w, ../img/meder-840.webp 1070w, ../img/meder-1240.webp 1579w" sizes="20rem" width="1579" height="1240" alt="Dr. Manuel Meder, lawyer" fetchpriority="high" decoding="async"></picture><div><h2>Dr. Manuel Meder</h2><a class="tel" href="tel:+4915142325468">+49 151 423 25468</a><a href="mailto:m.meder@medertal.com">m.meder@medertal.com</a></div></div>
-      <div class="kontakt__person"><picture><source type="image/avif" srcset="../img/tal-520.avif 638w, ../img/tal-840.avif 1031w, ../img/tal-1240.avif 1522w" sizes="20rem"><img class="" src="../img/tal-840.webp" srcset="../img/tal-520.webp 638w, ../img/tal-840.webp 1031w, ../img/tal-1240.webp 1522w" sizes="20rem" width="1522" height="1240" alt="Dr. Michael Tal, lawyer" fetchpriority="high" decoding="async"></picture><div><h2>Dr. Michael Tal</h2><a class="tel" href="tel:+4915140527585">+49 151 405 27585</a><a href="mailto:m.tal@medertal.com">m.tal@medertal.com</a></div></div>
+      <div class="kontakt__person"><picture><source type="image/avif" srcset="../img/meder-520.avif 662w, ../img/meder-840.avif 1070w, ../img/meder-1240.avif 1579w" sizes="20rem"><img class="" src="../img/meder-840.webp" srcset="../img/meder-520.webp 662w, ../img/meder-840.webp 1070w, ../img/meder-1240.webp 1579w" sizes="20rem" width="1579" height="1240" alt="Dr. Manuel Meder, lawyer" fetchpriority="high" decoding="async"></picture><div role="group" aria-label="Dr. Manuel Meder"><h2>Dr. Manuel Meder</h2><a class="tel" href="tel:+4915142325468">+49 151 423 25468</a><a href="mailto:m.meder@medertal.com">m.meder@medertal.com</a></div></div>
+      <div class="kontakt__person"><picture><source type="image/avif" srcset="../img/tal-520.avif 638w, ../img/tal-840.avif 1031w, ../img/tal-1240.avif 1522w" sizes="20rem"><img class="" src="../img/tal-840.webp" srcset="../img/tal-520.webp 638w, ../img/tal-840.webp 1031w, ../img/tal-1240.webp 1522w" sizes="20rem" width="1522" height="1240" alt="Dr. Michael Tal, lawyer" fetchpriority="high" decoding="async"></picture><div role="group" aria-label="Dr. Michael Tal"><h2>Dr. Michael Tal</h2><a class="tel" href="tel:+4915140527585">+49 151 405 27585</a><a href="mailto:m.tal@medertal.com">m.tal@medertal.com</a></div></div>
     </div></div>
     <svg class="und" viewBox="0 0 800 738" aria-hidden="true"><use href="#und"/></svg>
   </div>
   <div class="kontakt__haelfte weiss" id="schreiben">
-    <p class="kontakt__satz">Two sentences are enough.</p>
     <div class="form__antwort" id="gesendet" tabindex="-1"><p>Thank you, your request has arrived. We will get back to you.</p><svg class="und" viewBox="0 0 800 738" aria-hidden="true"><use href="#und" mask="url(#feder)"/></svg></div>
     <p class="form__antwort" id="fehler" role="alert">That did not work. Please write to us directly at <a href="mailto:info@medertal.com">info@medertal.com</a>.</p>
     <form class="form" action="../kontakt.php" method="post" data-form>
       <input type="hidden" name="lang" value="en">
+      <p class="kontakt__satz">Two sentences are enough.</p>
       <fieldset class="form__themen"><legend>What is it about?</legend><div><label><input type="radio" name="topic" value="Formation" data-thema="gruendung"><span>Formation</span></label><label><input type="radio" name="topic" value="Shareholder agreement" data-thema="shareholder-agreement"><span>Shareholder agreement</span></label><label><input type="radio" name="topic" value="Participation programme" data-thema="beteiligung"><span>Participation programme</span></label><label><input type="radio" name="topic" value="Financing round" data-thema="finanzierung"><span>Financing round</span></label><label><input type="radio" name="topic" value="Data protection" data-thema="datenschutz"><span>Data protection</span></label><label><input type="radio" name="topic" value="Sale" data-thema="verkauf"><span>Sale</span></label><label><input type="radio" name="topic" value="Something else" data-thema="anderes"><span>Something else</span></label></div></fieldset>
-      <div class="feld"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required minlength="2" maxlength="120" aria-describedby="name-f"><p class="feld__fehler" id="name-f" hidden>Please enter your name.</p></div>
-      <div class="feld"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" aria-describedby="email-f"><p class="feld__fehler" id="email-f" hidden>Please enter a valid email address.</p></div>
-      <div class="feld"><label for="nachricht">Message</label><textarea id="nachricht" name="message" rows="4" maxlength="2000" aria-describedby="nachricht-h"></textarea><p class="feld__hinweis" id="nachricht-h">Optional. Please no confidential details yet.</p></div>
+      <div class="form__zwei"><div class="feld"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required minlength="2" maxlength="120" aria-describedby="name-f"><p class="feld__fehler" id="name-f" hidden>Please enter your name.</p></div>
+      <div class="feld"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" aria-describedby="email-f"><p class="feld__fehler" id="email-f" hidden>Please enter a valid email address.</p></div></div>
+      <div class="feld"><label for="nachricht">Message</label><textarea id="nachricht" name="message" rows="3" maxlength="2000" aria-describedby="nachricht-h"></textarea><p class="feld__hinweis" id="nachricht-h">Optional. Please no confidential details yet.</p></div>
       <div class="form__falle" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
       <button class="knopf" type="submit" data-sendet="Sending">Send request</button>
       <p class="form__notiz">We use your details only to reply to you. More in our <a href="privacy.html">privacy statement</a>.</p>
@@ -65,7 +65,7 @@
   <div class="breite ort__text">
     <h2 class="gross" id="ort-h" data-breit>In person in Genoa</h2>
     <div class="ort__zeile"><p>Our office is in the Carignano quarter, on the hill with the dome. We are admitted in Germany, at the Frankfurt am Main Bar Association.</p><p>Via Corsica 15<br>16128 Genoa, Italy</p></div>
-    <p class="ort__nachweis">Genoa, the view from the Spianata di Castelletto over the old town to the hill of Carignano. Photo: Bbruno, CC&nbsp;BY-SA&nbsp;4.0.</p>
+    <p class="ort__nachweis" data-credits>Genoa, the view from the Spianata di Castelletto over the old town to the hill of Carignano. Photo: Bbruno, CC&nbsp;BY-SA&nbsp;4.0.</p>
   </div>
 </section>
 </main>
@@ -75,7 +75,7 @@
       <div><p class="fuss__satz">Contact us if you need legal advice for your company.</p><div class="split" data-split><a class="split__wort" href="contact.html" data-wort="Book a first meeting">Book a first meeting</a><div class="split__paar"><a href="tel:+4915142325468">Call</a><a href="contact.html#schreiben">Write</a><span class="split__und" aria-hidden="true">&amp;</span></div></div></div>
       <nav id="seiten" aria-label="All pages"><ul class="fuss__seiten"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="expertise.html">Expertise</a></li><li><a href="team.html">Team</a></li><li><a href="contact.html" aria-current="page">Contact</a></li><li><a href="legal-notice.html">Legal notice</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="../kontakt.html" hreflang="de" lang="de">Deutsch</a></li></ul></nav>
     </div>
-    <div class="fuss__klein"><p>MEDER &amp; TAL Partnerschaft von Rechtsanwälten (partnership of lawyers), Via Corsica 15, 16128 Genoa, Italy. Local Court of Frankfurt am Main, PR 2015.</p><p>Photo of Genoa: Bbruno, <a href="https://commons.wikimedia.org/wiki/File:Genova_Carignano.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped. Film: MotionSites, free library.</p></div>
+    <div class="fuss__klein"><p>MEDER &amp; TAL Partnerschaft von Rechtsanwälten (partnership of lawyers), Via Corsica 15, 16128 Genoa, Italy. Local Court of Frankfurt am Main, PR 2015.</p><p data-credits>Photo of Genoa: Bbruno, <a href="https://commons.wikimedia.org/wiki/File:Genova_Carignano.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped. Film: MotionSites, free library.</p></div>
   </div>
   <p class="lettern" data-lettern aria-hidden="true"><span class="lettern__zeile"><span class="letter"><span>M</span><span>M</span></span><span class="letter"><span>e</span><span>e</span></span><span class="letter"><span>d</span><span>d</span></span><span class="letter"><span>e</span><span>e</span></span><span class="letter"><span>r</span><span>r</span></span><span class="letter letter--leer" aria-hidden="true"><span></span><span></span></span></span><span class="lettern__zeile"><span class="letter"><span>&amp;</span><span>&amp;</span></span><span class="letter letter--leer" aria-hidden="true"><span></span><span></span></span><span class="letter"><span>T</span><span>T</span></span><span class="letter"><span>a</span><span>a</span></span><span class="letter"><span>l</span><span>l</span></span></span></p>
 </footer>
@@ -95,6 +95,6 @@
     <svg class="und" viewBox="0 0 800 738" aria-hidden="true"><use href="#und"/></svg>
   </div>
 </dialog>
-<script src="../site.js?v=d0c5174705" defer></script>
+<script src="../site.js?v=0131f016d6" defer></script>
 </body>
 </html>

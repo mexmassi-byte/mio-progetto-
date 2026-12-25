@@ -105,7 +105,7 @@ ${partner.map((p) => `      <div><h2>${p.name}</h2><p><a class="tel" href="${p.t
       <div><p class="fuss__satz">${t.fuss.satz}</p>${split()}</div>
       <nav id="seiten" aria-label="${t.seiten}"><ul class="fuss__seiten">${seitenListe(seite)}<li><a href="${f.impressum}"${seite === "impressum" ? ' aria-current="page"' : ""}>${t.impressum}</a></li><li><a href="${f.datenschutz}"${seite === "datenschutz" ? ' aria-current="page"' : ""}>${t.datenschutz}</a></li><li><a href="${drueben(seite)}" hreflang="${andere.lang}" lang="${andere.lang}">${t.andere.name}</a></li></ul></nav>
     </div>
-    <div class="fuss__klein"><p>${t.fuss.kolophon}</p><p>${t.fuss.nachweis}</p></div>
+    <div class="fuss__klein"><p>${t.fuss.kolophon}</p><p data-credits>${t.fuss.nachweis}</p></div>
   </div>
   ${lettern()}
 </footer>`;
@@ -155,7 +155,7 @@ ${menue(key)}
   }
 
   /* ================================================================ Startseite */
-  const person = (p, k) => `<div class="start__person start__person--${k}"><p class="start__name">${p.name}</p><p class="start__kontakt"><a class="tel" href="${p.tel}">${p.telefon}</a><a href="mailto:${p.email}">${p.email}</a></p></div>`;
+  const person = (p, k) => `<div class="start__person start__person--${k}" role="group" aria-label="${p.name}"><p class="start__name">${p.name}</p><p class="start__kontakt"><a class="tel" href="${p.tel}">${p.telefon}</a><a href="mailto:${p.email}">${p.email}</a></p></div>`;
   const [M, T] = partner, S = t.start, K = t.akten, P = t.paare, R = t.preis, O = t.ort;
   const heroSizes = "(max-width: 56.24rem) 82vw, 47vw";
   seite("start", { titel: t.titel, beschreibung: t.beschreibung, feder: true, main: `
@@ -207,7 +207,7 @@ ${P.liste.map(([l, r, x]) => `    <li><p class="paar"><span class="paar__l"><spa
   <div class="breite ort__text">
     <h2 class="gross" id="ort-h" data-breit>${O.h}</h2>
     <div class="ort__zeile"><p>${O.p}</p><p class="ort__direkt"><a class="tel" href="${kanzlei.tel}">${kanzlei.telefon}</a><a href="mailto:${kanzlei.email}">${kanzlei.email}</a></p></div>
-    <p class="ort__nachweis">${O.nachweis}</p>
+    <p class="ort__nachweis" data-credits>${O.nachweis}</p>
   </div>
 </section>` });
 
@@ -263,7 +263,7 @@ ${G.gebiete.map((g) => `    <li class="gebiet"><div class="breite gebiet__innen"
   /* ---------------------------------------------------------------- Team */
   const E = t.team;
   const haelfte = (p, farbe) => `<div class="partner__haelfte ${farbe}">
-    <div class="partner__daten"><p>${t.rolle}</p><p><a class="tel" href="${p.tel}">${p.telefon}</a><a href="mailto:${p.email}">${p.email}</a><a href="${p.linkedin}">${t.profil}<span class="nur-vorlesen">: ${p.name}</span></a></p></div>
+    <div class="partner__daten" role="group" aria-label="${p.name}"><p>${t.rolle}</p><p><a class="tel" href="${p.tel}">${p.telefon}</a><a href="mailto:${p.email}">${p.email}</a><a href="${p.linkedin}">${t.profil}<span class="nur-vorlesen">: ${p.name}</span></a></p></div>
     ${portraet(p, "partner__bild", { sizes: "(max-width: 56.24rem) 92vw, 50vw", alt: t.portraet(p.name), zuerst: true })}
     ${und()}
   </div>`;
@@ -288,20 +288,20 @@ ${G.gebiete.map((g) => `    <li class="gebiet"><div class="breite gebiet__innen"
   <div class="kontakt__haelfte schwarz" id="anrufen">
     <div class="kontakt__fest"><p class="kontakt__satz">${C.anrufenP}</p>
     <div class="kontakt__leute">
-${partner.map((p) => `      <div class="kontakt__person">${portraet(p, "", { sizes: "20rem", alt: t.portraet(p.name), zuerst: true })}<div><h2>${p.name}</h2><a class="tel" href="${p.tel}">${p.telefon}</a><a href="mailto:${p.email}">${p.email}</a></div></div>`).join("\n")}
+${partner.map((p) => `      <div class="kontakt__person">${portraet(p, "", { sizes: "20rem", alt: t.portraet(p.name), zuerst: true })}<div role="group" aria-label="${p.name}"><h2>${p.name}</h2><a class="tel" href="${p.tel}">${p.telefon}</a><a href="mailto:${p.email}">${p.email}</a></div></div>`).join("\n")}
     </div></div>
     ${und()}
   </div>
   <div class="kontakt__haelfte weiss" id="schreiben">
-    <p class="kontakt__satz">${C.schreibenP}</p>
     <div class="form__antwort" id="gesendet" tabindex="-1"><p>${F.ok}</p>${und("feder")}</div>
     <p class="form__antwort" id="fehler" role="alert">${F.nicht} <a href="mailto:${kanzlei.email}">${kanzlei.email}</a>.</p>
     <form class="form" action="${A}${FORMULAR}" method="post" data-form>
       <input type="hidden" name="lang" value="${t.lang}">
+      <p class="kontakt__satz">${C.schreibenP}</p>
       <fieldset class="form__themen"><legend>${F.thema}</legend><div>${t.themen.map((x) => thema(x.id, x.name)).join("")}${thema("anderes", F.anderes)}</div></fieldset>
-      <div class="feld"><label for="name">${F.name}</label><input id="name" name="name" autocomplete="name" required minlength="2" maxlength="120" aria-describedby="name-f"><p class="feld__fehler" id="name-f" hidden>${F.fehlerName}</p></div>
-      <div class="feld"><label for="email">${F.email}</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" aria-describedby="email-f"><p class="feld__fehler" id="email-f" hidden>${F.fehlerEmail}</p></div>
-      <div class="feld"><label for="nachricht">${F.nachricht}</label><textarea id="nachricht" name="message" rows="4" maxlength="2000" aria-describedby="nachricht-h"></textarea><p class="feld__hinweis" id="nachricht-h">${F.hinweis}</p></div>
+      <div class="form__zwei"><div class="feld"><label for="name">${F.name}</label><input id="name" name="name" autocomplete="name" required minlength="2" maxlength="120" aria-describedby="name-f"><p class="feld__fehler" id="name-f" hidden>${F.fehlerName}</p></div>
+      <div class="feld"><label for="email">${F.email}</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" aria-describedby="email-f"><p class="feld__fehler" id="email-f" hidden>${F.fehlerEmail}</p></div></div>
+      <div class="feld"><label for="nachricht">${F.nachricht}</label><textarea id="nachricht" name="message" rows="3" maxlength="2000" aria-describedby="nachricht-h"></textarea><p class="feld__hinweis" id="nachricht-h">${F.hinweis}</p></div>
       <div class="form__falle" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
       <button class="knopf" type="submit" data-sendet="${F.sendet}">${F.senden}</button>
       <p class="form__notiz">${F.notiz(f)}</p>
@@ -315,20 +315,20 @@ ${partner.map((p) => `      <div class="kontakt__person">${portraet(p, "", { siz
   <div class="breite ort__text">
     <h2 class="gross" id="ort-h" data-breit>${C.ortH}</h2>
     <div class="ort__zeile"><p>${O.p}</p><p>${t.adresse.join("<br>")}</p></div>
-    <p class="ort__nachweis">${O.nachweis}</p>
+    <p class="ort__nachweis" data-credits>${O.nachweis}</p>
   </div>
 </section>` });
 
   /* ---------------------------------------------------------------- Impressum und Datenschutz, Wortlaut unverändert */
   const recht = (key, andereSeite, text) => seite(key, { titel: `${t[key]}: Meder &amp; Tal`, beschreibung: t.rechtlich(t[key]), main: `
-<div class="recht">
-  <div class="recht__kopf schwarz"><div>
+<article class="recht">
+  <header class="recht__kopf schwarz"><div>
     <div class="recht__paar"><h1>${t[key]}</h1>${und()}<a href="${f[andereSeite]}">${t[andereSeite]}</a></div>
-  </div></div>
+  </div></header>
   <div class="recht__text weiss">
 ${text}
   </div>
-</div>` });
+</article>` });
   recht("impressum", "datenschutz", t === L.de ? impressumDe : impressumEn);
 
   const bloecke = datenschutz[t.lang].filter((b) => b.t !== "title");

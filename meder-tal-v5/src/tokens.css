@@ -31,8 +31,8 @@
   --space-2xl: 4rem;
   --space-3xl: 6rem;
   --space-4xl: 9rem;
-  /* ein Rand für alles: 20 px am Handy, 56 px am Laptop, 125 px bei 1920. So stehen Kopf, Hero, Abschnitte und Fuß auf derselben Kante. */
-  --rand: max(clamp(1.25rem, 3.9vw, 3.5rem), 14.2vw - 9.2rem);
+  /* ein Rand für alles: 20 px am Handy, 56 px am Laptop, 134 px bei 1920. So stehen Kopf, Hero, Abschnitte und Fuß auf derselben Kante. */
+  --rand: max(clamp(1.25rem, 3.9vw, 3.5rem), 16.25vw - 11.125rem);
 
   /* Bewegung */
   --kurz: 0.18s;

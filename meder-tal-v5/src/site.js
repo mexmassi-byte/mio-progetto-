@@ -193,7 +193,7 @@
     var akten = $$('.akte', el).map(function (li) { return { li: li, r: $('h3', li), d: $('.akte__deckel', li), k: $('button', li), x: 1, v: 0, ziel: 1 }; });
     var offen = 0, nah = -1, wach = still, id = 0, zeit = 0, quer = true, L = 0, s = 0, p = 0, D = 1700, breit = matchMedia('(min-width: 56.25rem)');
     var ziele = function () {
-      akten.forEach(function (a, i) { a.ziel = !wach ? 1 : i === offen ? 1 : i === nah ? 0.2 : 0; });
+      akten.forEach(function (a, i) { a.ziel = !wach ? 1 : i === offen ? 1 : i === nah ? 0.2 : 0; if (wach && a.ziel) a.d.removeAttribute('data-leer'); });
       if (still) { akten.forEach(function (a) { a.x = a.ziel; }); male(); } else if (!id) { zeit = 0; id = requestAnimationFrame(lauf); }
     };
     function male() {
@@ -232,18 +232,21 @@
     var stand = function () {
       akten.forEach(function (a, i) { a.k.setAttribute('aria-expanded', String(i === offen)); a.d.setAttribute('aria-hidden', String(i !== offen)); $('a', a.d).tabIndex = i === offen ? 0 : -1; });
     };
+    var wecken = function () { wach = true; ziele(); };
     akten.forEach(function (a, i) {
-      a.k.addEventListener('click', function () { wach = true; offen = i; stand(); ziele(); });
-      a.k.addEventListener('focus', function () { if (a.k.matches(':focus-visible')) { nah = i; ziele(); } });
+      a.k.addEventListener('click', function () { offen = i; stand(); wecken(); });
+      a.k.addEventListener('focus', function () { if (a.k.matches(':focus-visible')) { nah = i; wecken(); } });
       a.k.addEventListener('blur', function () { if (nah === i) { nah = -1; ziele(); } });
       if (maus) a.li.addEventListener('pointerenter', function () { nah = i; if (wach) ziele(); });
       a.d.addEventListener('click', function (e) { if (offen !== i) { e.preventDefault(); a.k.click(); } });   // auch der gedrehte Deckel öffnet die Akte
     });
     if (maus) el.addEventListener('pointerleave', function () { nah = -1; if (wach) ziele(); });
     stand(); mess(); new ResizeObserver(mess).observe(el);
-    if (!still) new IntersectionObserver(function (es, io) {
-      if (!es[0].isIntersecting) return; io.disconnect(); setTimeout(function () { if (!wach) { wach = true; ziele(); } }, 260);
-    }, { threshold: 0.45 }).observe(el);
+    if (still) { ziele(); return; }                                              // ohne Bewegung: die erste Akte liegt gleich offen da
+    akten.forEach(function (a) { a.d.setAttribute('data-leer', ''); });
+    new IntersectionObserver(function (es, io) {
+      if (es[0].isIntersecting) { io.disconnect(); setTimeout(wecken, 200); }
+    }, { rootMargin: '0px 0px -34% 0px' }).observe(el);
   })();
 
   /* ---------------------------------------------------------------- Der Film im „&“ */

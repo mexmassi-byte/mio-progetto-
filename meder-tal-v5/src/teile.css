@@ -5,6 +5,7 @@
 .kopf[data-weg]:not(:focus-within) { transform: translateY(-101%); }
 .kopf__marke, .kopf__rechts { display: flex; align-items: center; height: var(--kopf); pointer-events: auto; white-space: nowrap; font-weight: 500; }
 .kopf__marke { --tinte: var(--weiss); padding-inline: var(--rand) var(--space-lg); background: var(--schwarz); color: var(--weiss); font-size: 1.375rem; letter-spacing: -0.03em; text-decoration: none; }
+.kopf__marke:focus-visible { outline-offset: -8px; }
 .kopf__rechts { --tinte: var(--schwarz); gap: var(--space-lg); padding-inline: var(--space-lg) var(--rand); background: var(--weiss); color: var(--schwarz); }
 .kopf__rechts a { text-decoration: none; }
 .kopf__menue { display: grid; place-items: center; min-height: 2.75rem; padding: 0; border: 0; background: none; cursor: pointer; }
@@ -72,7 +73,9 @@
 .split__wort::before, .split__wort::after { content: attr(data-wort); content: attr(data-wort) / ""; position: absolute; inset: 0; display: grid; place-items: center; background: var(--tinte); color: var(--grund); transition: transform var(--mittel) var(--raus); }
 .split__wort::before { clip-path: inset(0 50% 0 0); }
 .split__wort::after { clip-path: inset(0 0 0 50%); }
-.split__paar { grid-area: 1 / 1; position: relative; display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--tinte); }
+.split__paar { grid-area: 1 / 1; position: relative; display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--tinte); opacity: 0; transition: opacity 0s var(--mittel); }
+html:not(.js) .split__paar { display: none; }
+.js .split:is([data-offen], :focus-within) .split__paar { opacity: 1; transition-delay: 0s; }
 .split__paar a { display: grid; place-items: center; text-underline-offset: 0.3em; }
 .split__paar a:first-of-type { padding-right: 0.9rem; background: var(--grund); }
 .split__paar a:last-of-type { padding-left: 0.9rem; background: var(--tinte); color: var(--grund); }
@@ -80,16 +83,16 @@
 .split[data-offen] .split__wort { visibility: hidden; transition: visibility 0s 0.32s; }
 .split[data-offen] .split__wort::before { transform: translateX(-51%); }
 .split[data-offen] .split__wort::after { transform: translateX(51%); }
-.split:focus-within .split__wort { visibility: hidden; transition: visibility 0s 0.32s; }
-.split:focus-within .split__wort::before { transform: translateX(-51%); }
-.split:focus-within .split__wort::after { transform: translateX(51%); }
-html:not(.js) .split:focus-within .split__wort { visibility: visible; }
+.js .split:focus-within .split__wort { visibility: hidden; transition: visibility 0s 0.32s; }
+.js .split:focus-within .split__wort::before { transform: translateX(-51%); }
+.js .split:focus-within .split__wort::after { transform: translateX(51%); }
 .split__paar a:focus-visible { outline-offset: -6px; }
 .split__paar a:last-of-type:focus-visible { outline-color: var(--grund); }
 @media (hover: hover) and (pointer: fine) {
-  .split:hover .split__wort { visibility: hidden; transition: visibility 0s 0.32s; }
-  .split:hover .split__wort::before { transform: translateX(-51%); }
-  .split:hover .split__wort::after { transform: translateX(51%); }
+  .js .split:hover .split__paar { opacity: 1; transition-delay: 0s; }
+  .js .split:hover .split__wort { visibility: hidden; transition: visibility 0s 0.32s; }
+  .js .split:hover .split__wort::before { transform: translateX(-51%); }
+  .js .split:hover .split__wort::after { transform: translateX(51%); }
   .split__paar a:hover { text-decoration: underline; }
 }
 
